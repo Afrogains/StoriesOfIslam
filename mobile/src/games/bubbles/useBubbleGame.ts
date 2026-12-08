@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useReducer } from 'react';
+import { canUseLevelHint, hintsRemaining } from '../shared/progress';
 import type { BubbleLevel } from '../shared/types';
 import type { useGameFeedback } from '../shared/useGameFeedback';
-import type { useHintSystem } from '../shared/useHintSystem';
 import {
   applyHint,
   clearSelection,
@@ -42,12 +42,11 @@ function reducer(state: BubbleState, action: Action): BubbleState {
 export function useBubbleGame(
   level: BubbleLevel,
   deps: {
-    hints: ReturnType<typeof useHintSystem>;
     feedback: ReturnType<typeof useGameFeedback>;
     onComplete: (score: number) => void;
   },
 ) {
-  const { hints, feedback, onComplete } = deps;
+  const { feedback, onComplete } = deps;
   const [state, dispatch] = useReducer(reducer, level, (initial) => createBubbleState(initial, `${initial.levelId}-${Date.now()}`));
 
   useEffect(() => {
@@ -82,17 +81,13 @@ export function useBubbleGame(
   }, [feedback]);
 
   const hint = useCallback(() => {
-    if (!hintFor(state)) {
+    if (!canUseLevelHint(state.hintsUsed) || !hintFor(state)) {
       dispatch({ type: 'hint' });
-      return false;
-    }
-    if (!hints.spend()) {
-      feedback.error();
       return false;
     }
     dispatch({ type: 'hint' });
     return true;
-  }, [state, hints, feedback]);
+  }, [state]);
 
   const restart = useCallback(() => dispatch({ type: 'reset', level, seed: `${level.levelId}-${Date.now()}` }), [level]);
 
@@ -104,6 +99,8 @@ export function useBubbleGame(
       complete: isComplete(state),
       stuck: isStuck(state),
       hintWord: state.lastEvent?.type === 'hint' && state.hintBubbleId ? state.lastEvent.word : null,
+      hintsLeft: hintsRemaining(state.hintsUsed),
+      canHint: canUseLevelHint(state.hintsUsed) && hintFor(state) !== null,
     }),
     [state],
   );

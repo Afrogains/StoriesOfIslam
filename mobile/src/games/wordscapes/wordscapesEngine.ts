@@ -1,3 +1,4 @@
+import { ECONOMY, canUseLevelHint } from '../shared/progress';
 import type { PlacedWord, WordscapesLevel } from '../shared/types';
 import { canSpell, normalizeWord, seededRandom, shuffled } from '../shared/wordUtils';
 
@@ -14,6 +15,8 @@ export type WordscapesState = {
   /** Cells uncovered by hints, as "x,y". */
   revealed: string[];
   bonusFound: string[];
+  /** Successful hint uses on this level (capped by ECONOMY.maxHintsPerLevel). */
+  hintsUsed: number;
   lastResult: { result: SubmitResult; word: string } | null;
   eventId: number;
 };
@@ -53,6 +56,7 @@ export function createWordscapesState(level: WordscapesLevel, seed: number | str
     found: [],
     revealed: [],
     bonusFound: [],
+    hintsUsed: 0,
     lastResult: null,
     eventId: 0,
   };
@@ -120,6 +124,7 @@ export function submitWord(
 
 /** Reveals the first hidden letter of the shortest unsolved word. Returns null when nothing is left to reveal. */
 export function revealHint(state: WordscapesState, level: WordscapesLevel): WordscapesState | null {
+  if (!canUseLevelHint(state.hintsUsed)) return null;
   const cells = buildCells(level);
   const unsolved = level.targetWords
     .filter((placed) => !state.found.includes(normalizeWord(placed.word)))
@@ -131,10 +136,14 @@ export function revealHint(state: WordscapesState, level: WordscapesLevel): Word
     });
     if (!hidden) continue;
     const revealed = [...state.revealed, cellKey(hidden.x, hidden.y)];
-    const next = { ...state, revealed };
+    const next = { ...state, revealed, hintsUsed: state.hintsUsed + 1 };
     return { ...next, found: absorbRevealedWords(next, level, cells), eventId: state.eventId + 1, lastResult: null };
   }
   return null;
+}
+
+export function wordscapesHintsLeft(state: WordscapesState): number {
+  return Math.max(0, ECONOMY.maxHintsPerLevel - state.hintsUsed);
 }
 
 export function shuffleWheel(state: WordscapesState, seed: number | string): WordscapesState {

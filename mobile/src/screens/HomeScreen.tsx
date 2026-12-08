@@ -40,7 +40,6 @@ import {
 import { useCatalog } from '../data/CatalogProvider';
 import { SECTION_ORDER } from '../data/catalogBrowse';
 import { sectionsMeta } from '../data/catalogMeta';
-import { getStoryChapters } from '../data/chapters';
 import { useLastActiveStory } from '../hooks/useLastActiveStory';
 import { useLibrary } from '../hooks/useLibrary';
 import { useMobileLayout } from '../hooks/useMobileLayout';
@@ -58,7 +57,6 @@ import {
   alpha,
   brandGradients,
   radius,
-  sectionAccent,
   shadow,
 } from '../theme/tokens';
 import type { SectionSlug, StoryItem } from '../types/catalog';
@@ -76,7 +74,7 @@ const sectionIcons: Record<SectionSlug, LucideIcon> = {
 
 /**
  * Home — cream catalog layout: brand, section pills, daily featured hadith,
- * search, continue, progress, and browse-section cards.
+ * search, continue reading, and progress.
  */
 export default function HomeScreen() {
   const { colors, isDark } = useTheme();
@@ -114,13 +112,6 @@ export default function HomeScreen() {
     }
     void loadReadBookmark().then(setBookmark);
   }, [continueStory, loadReadBookmark]);
-
-  const sectionCounts = useMemo(() => {
-    const counts = {} as Record<SectionSlug, number>;
-    for (const slug of SECTION_ORDER) counts[slug] = 0;
-    for (const story of stories) counts[story.sectionSlug] += 1;
-    return counts;
-  }, [stories]);
 
   const openResume = () => {
     if (!continueStory) return;
@@ -168,17 +159,6 @@ export default function HomeScreen() {
       tint: '#EA580C',
     },
   ] as const;
-
-  const filteredStories = useMemo(
-    () => (sectionFilter === 'all' ? [] : stories.filter((story) => story.sectionSlug === sectionFilter)),
-    [stories, sectionFilter],
-  );
-
-  const openStory = (story: StoryItem) => {
-    void markActive(story.id, 'read');
-    setActiveStory(story);
-    setSessionMode('read');
-  };
 
   return (
     <View style={[styles.screen, { backgroundColor: colors.paper }]}>
@@ -265,102 +245,6 @@ export default function HomeScreen() {
         </View>
 
         <FeaturedHadithCard />
-
-        {sectionFilter === 'all' ? (
-          <>
-            <Row justify="space-between" align="center" style={styles.sectionHead}>
-              <Overline>Browse sections</Overline>
-              <Caption color={colors.inkSubtle}>{SECTION_ORDER.length} collections</Caption>
-            </Row>
-            <View style={styles.sectionsList}>
-              {SECTION_ORDER.map((slug) => {
-                const meta = sectionsMeta[slug];
-                const accent = sectionAccent(slug, isDark);
-                const Icon = sectionIcons[slug];
-                const count = sectionCounts[slug];
-                return (
-                  <Pressable
-                    key={slug}
-                    onPress={() => setSectionFilter(slug)}
-                    accessibilityRole="button"
-                    accessibilityLabel={`Show ${meta.title}`}
-                    style={({ pressed }) => [
-                      styles.sectionRow,
-                      {
-                        backgroundColor: colors.card,
-                        borderColor: colors.border,
-                        opacity: pressed ? 0.9 : 1,
-                      },
-                      shadow('sm', isDark),
-                    ]}
-                  >
-                    <View style={[styles.sectionIcon, { backgroundColor: accent.surface }]}>
-                      <Icon size={20} color={accent.primary} strokeWidth={2.25} />
-                    </View>
-                    <View style={styles.sectionCopy}>
-                      <BodyStrong numberOfLines={1}>{meta.title}</BodyStrong>
-                      <Small color={colors.inkMuted} numberOfLines={1}>
-                        {meta.subtitle} · {count} {count === 1 ? 'story' : 'stories'}
-                      </Small>
-                    </View>
-                    <ArrowRight size={18} color={accent.primary} />
-                  </Pressable>
-                );
-              })}
-            </View>
-          </>
-        ) : (
-          <View testID="home-section-results">
-            <Row justify="space-between" align="center" style={styles.sectionHead}>
-              <Overline color={sectionAccent(sectionFilter, isDark).primary}>
-                {sectionsMeta[sectionFilter].title}
-              </Overline>
-              <Caption color={colors.inkSubtle}>
-                {filteredStories.length} {filteredStories.length === 1 ? 'story' : 'stories'}
-              </Caption>
-            </Row>
-            <View style={styles.sectionsList}>
-              {filteredStories.slice(0, 6).map((story) => {
-                const accent = sectionAccent(story.sectionSlug, isDark);
-                const storyChapters = getStoryChapters(story);
-                const chapterCount = storyChapters.length;
-                const minutes = Math.max(1, Math.round(storyChapters.reduce((sum, item) => sum + item.words, 0) / 200));
-                return (
-                  <Pressable
-                    key={story.id}
-                    onPress={() => openStory(story)}
-                    accessibilityRole="button"
-                    accessibilityLabel={`Read ${story.title}`}
-                    style={({ pressed }) => [
-                      styles.storyRow,
-                      { backgroundColor: colors.card, borderColor: colors.border, opacity: pressed ? 0.9 : 1 },
-                      shadow('sm', isDark),
-                    ]}
-                  >
-                    <View style={[styles.storyDot, { backgroundColor: accent.primary }]} />
-                    <View style={styles.sectionCopy}>
-                      <BodyStrong numberOfLines={1}>{story.title}</BodyStrong>
-                      <Small color={colors.inkMuted} numberOfLines={1}>
-                        {chapterCount} {chapterCount === 1 ? 'chapter' : 'chapters'} · {minutes} min read
-                      </Small>
-                    </View>
-                    <BookOpen size={16} color={accent.primary} />
-                  </Pressable>
-                );
-              })}
-            </View>
-            <Pressable
-              onPress={() => goExplore(sectionFilter)}
-              accessibilityRole="button"
-              style={styles.viewAll}
-            >
-              <BodyStrong color={sectionAccent(sectionFilter, isDark).primary}>
-                View all {filteredStories.length} in Explore
-              </BodyStrong>
-              <ArrowRight size={16} color={sectionAccent(sectionFilter, isDark).primary} />
-            </Pressable>
-          </View>
-        )}
 
         {continueStory ? (
           <Pressable
@@ -561,7 +445,6 @@ const styles = StyleSheet.create({
   lastLineText: { fontSize: 14, lineHeight: 20, fontStyle: 'italic' },
   continueAction: { marginTop: 6 },
   continueActionLabel: { fontSize: 13, lineHeight: 18 },
-  sectionHead: { marginBottom: 10, marginTop: 8 },
   metricsGrid: {
     flexDirection: 'row',
     flexWrap: 'wrap',
@@ -595,34 +478,5 @@ const styles = StyleSheet.create({
     fontWeight: '800',
     letterSpacing: -0.4,
   },
-  sectionsList: { gap: 8, marginBottom: 4 },
-  sectionRow: {
-    borderWidth: 1,
-    borderRadius: radius.xl,
-    paddingVertical: 12,
-    paddingHorizontal: 12,
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 12,
-  },
-  sectionIcon: {
-    width: 40,
-    height: 40,
-    borderRadius: radius.md,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  sectionCopy: { flex: 1, minWidth: 0, gap: 2 },
-  storyRow: {
-    borderWidth: 1,
-    borderRadius: radius.lg,
-    paddingVertical: 10,
-    paddingHorizontal: 12,
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 12,
-  },
-  storyDot: { width: 8, height: 8, borderRadius: 4 },
-  viewAll: { flexDirection: 'row', alignItems: 'center', gap: 6, alignSelf: 'flex-start', paddingVertical: 10, marginBottom: 6 },
   pressed: { opacity: 0.92 },
 });

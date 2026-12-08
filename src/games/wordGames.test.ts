@@ -17,6 +17,7 @@ import {
 import { bubbleLevels, propheticLexicon, wordscapesChapters, wordscapesLevels } from '../../mobile/src/games/shared/levels';
 import {
   EMPTY_PROGRESS,
+  ECONOMY,
   addBonusWord,
   firstOpenLevelIndex,
   isLevelUnlocked,
@@ -218,12 +219,24 @@ describe('Word Bubbles engine', () => {
   it('hints at a reachable bubble holding the first letter of an unfound word', () => {
     const state = applyHint(createBubbleState(bubbleLevels[2], 'hint'));
     expect(state.lastEvent?.type).toBe('hint');
+    expect(state.hintsUsed).toBe(1);
     const word = state.lastEvent?.type === 'hint' ? state.lastEvent.word : '';
     const hit = findBubble(state.columns, state.hintBubbleId!);
     expect(hit?.bubble.letter).toBe(word[0]);
     expect(hit!.depth).toBeLessThan(REACH_DEPTH);
     const solved = spell(state, word)!;
     expect(solved.score).toBe(word.length * 10);
+  });
+
+  it('stops after three hints on a level', () => {
+    let state = createBubbleState(bubbleLevels[2], 'hint-cap');
+    for (let index = 0; index < ECONOMY.maxHintsPerLevel; index += 1) {
+      state = applyHint(state);
+      expect(state.lastEvent?.type).toBe('hint');
+    }
+    const blocked = applyHint(state);
+    expect(blocked.lastEvent?.type).toBe('noHint');
+    expect(blocked.hintsUsed).toBe(ECONOMY.maxHintsPerLevel);
   });
 });
 
@@ -261,23 +274,16 @@ describe('Wordscapes engine', () => {
     }
   });
 
-  it('reveals one letter per hint and counts a fully revealed word as solved', () => {
+  it('allows up to three hints per level, then blocks further reveals', () => {
     let state = createWordscapesState(level);
-    const shortest = [...level.targetWords].sort((a, b) => a.word.length - b.word.length)[0];
-    for (let index = 0; index < shortest.word.length; index += 1) {
+    for (let index = 0; index < 3; index += 1) {
       const next = revealHint(state, level);
-      expect(next).not.toBeNull();
+      expect(next, `hint ${index + 1}`).not.toBeNull();
       state = next!;
-      if (state.found.includes(shortest.word)) break;
+      expect(state.hintsUsed).toBe(index + 1);
     }
-    expect(state.found).toContain(shortest.word);
-    let guard = 0;
-    while (!isWordscapesComplete(state, level) && guard < 40) {
-      state = revealHint(state, level)!;
-      guard += 1;
-    }
-    expect(isWordscapesComplete(state, level)).toBe(true);
     expect(revealHint(state, level)).toBeNull();
+    expect(state.hintsUsed).toBe(3);
   });
 });
 
@@ -307,14 +313,14 @@ describe('letter wheel geometry', () => {
 });
 
 describe('shared progress', () => {
-  it('unlocks levels in order and keeps the best score', () => {
+  it('keeps every prophet level unlocked and tracks the best score', () => {
     const ids = bubbleLevels.map((level) => level.levelId);
     let progress = EMPTY_PROGRESS;
     expect(isLevelUnlocked(ids, 0, progress)).toBe(true);
-    expect(isLevelUnlocked(ids, 1, progress)).toBe(false);
+    expect(isLevelUnlocked(ids, 1, progress)).toBe(true);
+    expect(isLevelUnlocked(ids, ids.length - 1, progress)).toBe(true);
     progress = recordLevelComplete(progress, ids[0], 120);
     progress = recordLevelComplete(progress, ids[0], 80);
-    expect(isLevelUnlocked(ids, 1, progress)).toBe(true);
     expect(progress.bestScores[ids[0]]).toBe(120);
     expect(progress.totalScore).toBe(120);
     expect(firstOpenLevelIndex(ids, progress)).toBe(1);

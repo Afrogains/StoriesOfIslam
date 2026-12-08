@@ -1,8 +1,8 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { propheticLexicon } from '../shared/levels';
+import { canUseLevelHint, hintsRemaining } from '../shared/progress';
 import type { WordscapesLevel } from '../shared/types';
 import type { useGameFeedback } from '../shared/useGameFeedback';
-import type { useHintSystem } from '../shared/useHintSystem';
 import {
   buildCells,
   createWordscapesState,
@@ -23,13 +23,12 @@ export function wordscapesScore(state: WordscapesState): number {
 export function useWordscapesGame(
   level: WordscapesLevel,
   deps: {
-    hints: ReturnType<typeof useHintSystem>;
     feedback: ReturnType<typeof useGameFeedback>;
     onComplete: (score: number) => void;
     onBonusWord: (word: string) => void;
   },
 ) {
-  const { hints, feedback, onComplete, onBonusWord } = deps;
+  const { feedback, onComplete, onBonusWord } = deps;
   const [state, setState] = useState(() => createWordscapesState(level, `${level.levelId}-${Date.now()}`));
 
   useEffect(() => {
@@ -39,6 +38,8 @@ export function useWordscapesGame(
   const cells = useMemo(() => buildCells(level), [level]);
   const complete = state.levelId === level.levelId && isWordscapesComplete(state, level);
   const score = wordscapesScore(state);
+  const hintsLeft = hintsRemaining(state.hintsUsed);
+  const canHint = canUseLevelHint(state.hintsUsed);
 
   useEffect(() => {
     const result = state.lastResult?.result;
@@ -69,18 +70,21 @@ export function useWordscapesGame(
   }, [feedback]);
 
   const hint = useCallback(() => {
+    if (!canUseLevelHint(state.hintsUsed)) {
+      feedback.error();
+      return false;
+    }
     const next = revealHint(state, level);
-    if (!next) return false;
-    if (!hints.spend()) {
+    if (!next) {
       feedback.error();
       return false;
     }
     feedback.select();
     setState(next);
     return true;
-  }, [state, level, hints, feedback]);
+  }, [state, level, feedback]);
 
   const restart = useCallback(() => setState(createWordscapesState(level, `${level.levelId}-${Date.now()}`)), [level]);
 
-  return { state, cells, complete, score, submit, shuffle, hint, restart };
+  return { state, cells, complete, score, hintsLeft, canHint, submit, shuffle, hint, restart };
 }

@@ -11,13 +11,11 @@ import {
   EMPTY_PROGRESS,
   addBonusWord,
   firstOpenLevelIndex,
-  isLevelUnlocked,
   recordLevelComplete,
   type WordGameProgress,
 } from '../shared/progress';
 import type { WordscapesChapter } from '../shared/types';
 import { useGameFeedback } from '../shared/useGameFeedback';
-import { useHintSystem } from '../shared/useHintSystem';
 import { useProgressStorage } from '../shared/useProgressStorage';
 import CrosswordGrid from './CrosswordGrid';
 import LetterWheel from './LetterWheel';
@@ -28,7 +26,7 @@ const LEVEL_IDS = wordscapesLevels.map((level) => level.levelId);
 const RESULT_COPY = {
   found: (word: string) => `${word} revealed`,
   repeat: (word: string) => `${word} is already on the grid`,
-  bonus: (word: string) => `Bonus word ${word}! +${ECONOMY.bonusWordReward} coin`,
+  bonus: (word: string) => `Bonus word ${word}!`,
   bonusRepeat: (word: string) => `${word} is already in your chest`,
   short: () => 'Words need at least 3 letters',
   invalid: (word: string) => `${word} isn't one of the story words`,
@@ -61,7 +59,6 @@ function ChapterSummary({ chapter, unlocked }: { chapter: WordscapesChapter; unl
 export default function WordscapesGame({ onExit, contentStyle }: { onExit: () => void; contentStyle?: StyleProp<ViewStyle> }) {
   const { colors, isDark } = useTheme();
   const { width, height } = useWindowDimensions();
-  const hints = useHintSystem();
   const feedback = useGameFeedback();
   const progress = useProgressStorage('wordscapes', EMPTY_PROGRESS);
   const [levelId, setLevelId] = useState<string | null>(null);
@@ -75,19 +72,15 @@ export default function WordscapesGame({ onExit, contentStyle }: { onExit: () =>
   const level = wordscapesLevels.find((candidate) => candidate.levelId === levelId) ?? wordscapesLevels[0];
   const levelIndex = LEVEL_IDS.indexOf(level.levelId);
   const chapter = wordscapesChapters.find((candidate) => candidate.chapterId === level.chapterId) ?? wordscapesChapters[0];
-  const alreadySolved = progress.value.completedLevels.includes(level.levelId);
-
   const onComplete = (score: number) => {
-    if (!alreadySolved) hints.earn(ECONOMY.levelCompleteReward);
     progress.update((current) => recordLevelComplete(current, level.levelId, score));
   };
 
   const onBonusWord = (word: string) => {
-    if (!progress.value.bonusWords.includes(word)) hints.earn(ECONOMY.bonusWordReward);
     progress.update((current) => addBonusWord(current, word));
   };
 
-  const game = useWordscapesGame(level, { hints, feedback, onComplete, onBonusWord });
+  const game = useWordscapesGame(level, { feedback, onComplete, onBonusWord });
   const { state } = game;
   const lastResult = state.lastResult;
   const flashWord = lastResult?.result === 'found' || lastResult?.result === 'repeat' ? lastResult.word : null;
@@ -107,7 +100,7 @@ export default function WordscapesGame({ onExit, contentStyle }: { onExit: () =>
       id: candidate.levelId,
       label: owner && owner.levels.length > 1 ? `${name} ${position + 1}` : name,
       done: progress.value.completedLevels.includes(candidate.levelId),
-      locked: !isLevelUnlocked(LEVEL_IDS, index, progress.value),
+      locked: false,
     };
   });
 
@@ -116,7 +109,7 @@ export default function WordscapesGame({ onExit, contentStyle }: { onExit: () =>
       <GameHeader
         subtitle={`Chapter ${chapter.chapterNumber} · ${chapter.prophet}`}
         title="Prophetic Wordscapes"
-        coins={hints.coins}
+        hintsLeft={game.hintsLeft}
         score={game.score}
         onBack={onExit}
       />
@@ -208,14 +201,14 @@ export default function WordscapesGame({ onExit, contentStyle }: { onExit: () =>
           />
           <Pressable
             onPress={game.hint}
-            disabled={!hints.canAfford()}
+            disabled={!game.canHint}
             accessibilityRole="button"
-            accessibilityLabel={`Reveal a letter for ${hints.hintCost} coins`}
-            style={[styles.round, { borderColor: alpha(colors.gold, 0.5), backgroundColor: alpha(colors.gold, 0.12), opacity: hints.canAfford() ? 1 : 0.4 }]}
+            accessibilityLabel={game.hintsLeft ? `Reveal a letter, ${game.hintsLeft} hints left` : 'No hints left'}
+            style={[styles.round, { borderColor: alpha(colors.gold, 0.5), backgroundColor: alpha(colors.gold, 0.12), opacity: game.canHint ? 1 : 0.4 }]}
           >
             <Lightbulb size={18} color={colors.gold} />
             <Caption color={colors.gold} style={styles.cost}>
-              {hints.hintCost}
+              {game.hintsLeft}/{ECONOMY.maxHintsPerLevel}
             </Caption>
           </Pressable>
         </Row>
@@ -236,7 +229,7 @@ export default function WordscapesGame({ onExit, contentStyle }: { onExit: () =>
           <Small style={styles.chestBody}>
             {progress.value.bonusWords.length
               ? progress.value.bonusWords.join(' · ')
-              : `Spell story words that aren't on the grid to earn ${ECONOMY.bonusWordReward} hint coin each.`}
+              : `Spell story words that aren't on the grid to fill the bonus chest.`}
           </Small>
         ) : null}
       </Pressable>

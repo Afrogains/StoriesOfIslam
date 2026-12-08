@@ -1,19 +1,21 @@
-import { ChevronLeft, Coins, Lock, Star } from 'lucide-react-native';
+import { ChevronLeft, Lightbulb, Lock, Star } from 'lucide-react-native';
 import type { ReactNode } from 'react';
 import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { BodyStrong, Caption, Overline, Row, Title, useTheme } from '../../components/ui';
 import { alpha, radius } from '../../theme/tokens';
+import { ECONOMY } from './progress';
 
 export function GameHeader({
   title,
   subtitle,
-  coins,
+  hintsLeft,
   score,
   onBack,
 }: {
   title: string;
   subtitle: string;
-  coins: number;
+  /** Remaining free hints for the current level (out of ECONOMY.maxHintsPerLevel). */
+  hintsLeft: number;
   score?: number;
   onBack: () => void;
 }) {
@@ -43,10 +45,12 @@ export function GameHeader({
       ) : null}
       <View
         style={[styles.chip, { backgroundColor: alpha(colors.gold, 0.14) }]}
-        accessibilityLabel={`${coins} hint coins`}
+        accessibilityLabel={`${hintsLeft} of ${ECONOMY.maxHintsPerLevel} hints left`}
       >
-        <Coins size={13} color={colors.gold} />
-        <BodyStrong color={colors.gold}>{coins}</BodyStrong>
+        <Lightbulb size={13} color={colors.gold} />
+        <BodyStrong color={colors.gold}>
+          {hintsLeft}/{ECONOMY.maxHintsPerLevel}
+        </BodyStrong>
       </View>
     </Row>
   );

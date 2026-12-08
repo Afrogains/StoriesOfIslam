@@ -13,9 +13,19 @@ export type Wallet = { coins: number };
 export const ECONOMY = {
   startingCoins: 6,
   hintCost: 2,
+  /** Free hint uses allowed on each level before the button locks. */
+  maxHintsPerLevel: 3,
   bonusWordReward: 1,
   levelCompleteReward: 2,
 } as const;
+
+export function hintsRemaining(hintsUsed: number): number {
+  return Math.max(0, ECONOMY.maxHintsPerLevel - hintsUsed);
+}
+
+export function canUseLevelHint(hintsUsed: number): boolean {
+  return hintsUsed < ECONOMY.maxHintsPerLevel;
+}
 
 export function recordLevelComplete(progress: WordGameProgress, levelId: string, score: number): WordGameProgress {
   const previous = progress.bestScores[levelId] ?? 0;
@@ -34,10 +44,9 @@ export function addBonusWord(progress: WordGameProgress, word: string): WordGame
   return { ...progress, bonusWords: [...progress.bonusWords, word] };
 }
 
-/** Levels unlock in order: the first is always open, each next one opens when the previous is solved. */
-export function isLevelUnlocked(levelIds: readonly string[], index: number, progress: WordGameProgress): boolean {
-  if (index <= 0) return true;
-  return progress.completedLevels.includes(levelIds[index - 1]) || progress.completedLevels.includes(levelIds[index]);
+/** Every prophet level is open from the start so players can jump to any story. */
+export function isLevelUnlocked(_levelIds: readonly string[], _index: number, _progress: WordGameProgress): boolean {
+  return true;
 }
 
 export function firstOpenLevelIndex(levelIds: readonly string[], progress: WordGameProgress): number {

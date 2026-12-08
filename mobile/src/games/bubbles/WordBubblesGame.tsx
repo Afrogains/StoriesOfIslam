@@ -6,9 +6,8 @@ import { Body, BodyStrong, Caption, GradientButton, OutlineButton, Overline, Row
 import { alpha, brandGradients, radius } from '../../theme/tokens';
 import { GameCard, GameHeader, LevelStrip } from '../shared/GameChrome';
 import { bubbleLevels } from '../shared/levels';
-import { ECONOMY, EMPTY_PROGRESS, firstOpenLevelIndex, isLevelUnlocked, recordLevelComplete } from '../shared/progress';
+import { ECONOMY, EMPTY_PROGRESS, firstOpenLevelIndex, recordLevelComplete } from '../shared/progress';
 import { useGameFeedback } from '../shared/useGameFeedback';
-import { useHintSystem } from '../shared/useHintSystem';
 import { useProgressStorage } from '../shared/useProgressStorage';
 import { BOARD_COLUMNS, type Bubble } from './bubbleEngine';
 import { useBubbleGame } from './useBubbleGame';
@@ -95,7 +94,6 @@ function WordSlots({ words, found, hintWord }: { words: string[]; found: string[
 export default function WordBubblesGame({ onExit, contentStyle }: { onExit: () => void; contentStyle?: StyleProp<ViewStyle> }) {
   const { colors, isDark } = useTheme();
   const { width } = useWindowDimensions();
-  const hints = useHintSystem();
   const feedback = useGameFeedback();
   const progress = useProgressStorage('wordBubbles', EMPTY_PROGRESS);
   const [levelId, setLevelId] = useState<string | null>(null);
@@ -107,13 +105,11 @@ export default function WordBubblesGame({ onExit, contentStyle }: { onExit: () =
   const level = bubbleLevels.find((candidate) => candidate.levelId === levelId) ?? bubbleLevels[0];
   const levelIndex = LEVEL_IDS.indexOf(level.levelId);
 
-  const alreadySolved = progress.value.completedLevels.includes(level.levelId);
   const onComplete = (score: number) => {
-    if (!alreadySolved) hints.earn(ECONOMY.levelCompleteReward);
     progress.update((current) => recordLevelComplete(current, level.levelId, score));
   };
 
-  const game = useBubbleGame(level, { hints, feedback, onComplete });
+  const game = useBubbleGame(level, { feedback, onComplete });
   const { state } = game;
 
   const boardWidth = Math.min(width, 520) - 40;
@@ -139,11 +135,11 @@ export default function WordBubblesGame({ onExit, contentStyle }: { onExit: () =
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [game.staged]);
 
-  const chips = bubbleLevels.map((candidate, index) => ({
+  const chips = bubbleLevels.map((candidate) => ({
     id: candidate.levelId,
     label: candidate.prophetTheme.replace('Prophet ', ''),
     done: progress.value.completedLevels.includes(candidate.levelId),
-    locked: !isLevelUnlocked(LEVEL_IDS, index, progress.value),
+    locked: false,
   }));
   const nextLevel = bubbleLevels[levelIndex + 1];
   const emerald = brandGradients.emerald[isDark ? 'dark' : 'light'];
@@ -154,7 +150,7 @@ export default function WordBubblesGame({ onExit, contentStyle }: { onExit: () =
       <GameHeader
         subtitle={`Level ${levelIndex + 1} · ${level.prophetTheme}`}
         title="Prophetic Word Bubbles"
-        coins={hints.coins}
+        hintsLeft={game.hintsLeft}
         score={state.score}
         onBack={onExit}
       />
@@ -294,16 +290,16 @@ export default function WordBubblesGame({ onExit, contentStyle }: { onExit: () =
           <Row gap={10}>
             <OutlineButton label="Shuffle" icon={Shuffle} onPress={game.shuffle} style={styles.flex} />
             <GradientButton
-              label={`Hint · ${hints.hintCost}`}
+              label={game.hintsLeft ? `Hint · ${game.hintsLeft} left` : 'No hints left'}
               icon={Lightbulb}
               gradient={gold}
-              disabled={!hints.canAfford()}
+              disabled={!game.canHint}
               onPress={game.hint}
               style={styles.flex}
             />
           </Row>
-          {!hints.canAfford() ? (
-            <Caption style={styles.center}>Out of hint coins. Solve stories or find Wordscapes bonus words to earn more.</Caption>
+          {!game.hintsLeft ? (
+            <Caption style={styles.center}>You used all {ECONOMY.maxHintsPerLevel} hints for this prophet. Shuffle or keep spelling.</Caption>
           ) : null}
         </>
       )}

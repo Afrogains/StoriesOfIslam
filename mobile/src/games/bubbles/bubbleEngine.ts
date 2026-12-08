@@ -1,3 +1,4 @@
+import { ECONOMY, canUseLevelHint } from '../shared/progress';
 import type { BubbleLevel } from '../shared/types';
 import { canSpell, normalizeWord, seededRandom, shuffled } from '../shared/wordUtils';
 
@@ -26,6 +27,8 @@ export type BubbleState = {
   found: string[];
   score: number;
   hintedWords: string[];
+  /** Successful hint uses on this level (capped by ECONOMY.maxHintsPerLevel). */
+  hintsUsed: number;
   hintBubbleId: string | null;
   lastEvent: BubbleEvent | null;
   eventId: number;
@@ -80,6 +83,7 @@ export function createBubbleState(level: BubbleLevel, seed: number | string = le
     found: [],
     score: 0,
     hintedWords: [],
+    hintsUsed: 0,
     hintBubbleId: null,
     lastEvent: null,
     eventId: 0,
@@ -185,6 +189,7 @@ export function hintFor(state: BubbleState): { word: string; bubbleId: string } 
 }
 
 export function applyHint(state: BubbleState): BubbleState {
+  if (!canUseLevelHint(state.hintsUsed)) return withEvent(state, { type: 'noHint' });
   const hint = hintFor(state);
   if (!hint) return withEvent(state, { type: 'noHint' });
   return withEvent(
@@ -192,8 +197,13 @@ export function applyHint(state: BubbleState): BubbleState {
       ...state,
       selection: [],
       hintBubbleId: hint.bubbleId,
+      hintsUsed: state.hintsUsed + 1,
       hintedWords: state.hintedWords.includes(hint.word) ? state.hintedWords : [...state.hintedWords, hint.word],
     },
     { type: 'hint', word: hint.word },
   );
+}
+
+export function bubbleHintsLeft(state: BubbleState): number {
+  return Math.max(0, ECONOMY.maxHintsPerLevel - state.hintsUsed);
 }
