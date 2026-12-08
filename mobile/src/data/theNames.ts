@@ -15,15 +15,17 @@ export interface DivineName {
 export const THE_NAMES_SERIES = {
   title: 'The Names',
   scholar: 'Shaykh Mikaeel Smith',
-  credit: 'The Names — Shaykh Mikaeel Smith',
+  institute: 'Qalam Institute',
+  credit: 'The Names — Shaykh Mikaeel Smith (Qalam Institute)',
   description:
     'An in-app study aid for Asma’ul Husna. Brief English meanings only — not a scholarly tafsir, and not affiliated with any external course.',
   disclaimerTitle: 'Disclaimer',
   disclaimerLead:
-    'Please read this before using The Names. This section is a study aid, not an authority on Allah’s Names.',
+    'Please read this before using The Names. Stories of Islam does not own this material — we only reference Qalam Institute and related public sources.',
   disclaimerParagraphs: [
     'This “The Names” tab is an educational study aid for Asma’ul Husna (the 99 Names of Allah). It is not a complete scholarly explanation of the Names of Allah, and it is not a substitute for the Quran, the Sunnah, or learning from qualified teachers.',
-    'Stories of Islam is not affiliated with, approved by, endorsed by, or a replacement for Shaykh Mikaeel Smith’s series The Names, or for any other scholar’s course, book, lecture, or recording. Mention of that series is a learning-companion reference only.',
+    'Stories of Islam does not own, claim, or control any of the lecture audio, course content, or scholarly material linked here. Ownership remains with the original teachers and publishers — especially Qalam Institute and Shaykh Mikaeel Smith’s series The Names, as hosted on Muslim Central and other public feeds we reference.',
+    'Stories of Islam is not affiliated with, approved by, endorsed by, or a replacement for Qalam Institute, Shaykh Mikaeel Smith’s series The Names, Muslim Central, or any other scholar’s course, book, lecture, or recording. Mentions are learning-companion references only.',
     'The English meanings and short reflections here are brief personal-study notes. They are not tafsir, not a fatwa, not an official list, and not an exhaustive or verified treatment of Allah’s Names. Do not treat this screen as a scholarly or legal source.',
   ],
 } as const;

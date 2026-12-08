@@ -9,6 +9,7 @@ import {
   SlidersHorizontal,
   X,
 } from 'lucide-react-native';
+import { LinearGradient } from 'expo-linear-gradient';
 import { useFocusEffect } from '@react-navigation/native';
 import { useCallback, useMemo, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
@@ -20,6 +21,7 @@ import SeerahPath from '../components/SeerahPath';
 import StoryCard, { sectionIcons } from '../components/StoryCard';
 import StorySessionModal, { type StorySessionMode } from '../components/StorySessionModal';
 import {
+  ArabicInline,
   Body,
   Caption,
   EmptyState,
@@ -82,7 +84,7 @@ function sortStories(list: StoryItem[], sortBy: SortKey): StoryItem[] {
   return list;
 }
 
-function SectionGateway({
+function CollectionTile({
   slug,
   count,
   onOpen,
@@ -101,39 +103,44 @@ function SectionGateway({
       accessibilityRole="button"
       accessibilityLabel={`Open ${meta.title}, ${count} stories`}
       style={({ pressed }) => [
-        styles.gateway,
+        styles.tile,
         {
           backgroundColor: isDark ? colors.card : colors.paper,
-          borderColor: alpha(accent.primary, isDark ? 0.45 : 0.22),
+          borderColor: alpha(accent.primary, isDark ? 0.4 : 0.18),
           opacity: pressed ? 0.92 : 1,
         },
         shadow('sm', isDark),
       ]}
     >
-      <View style={[styles.gatewayAccent, { backgroundColor: accent.primary }]} />
-      <View style={[styles.gatewayIcon, { backgroundColor: isDark ? alpha(accent.primary, 0.18) : accent.surface }]}>
-        <Icon size={22} color={accent.primary} strokeWidth={2.1} />
+      <LinearGradient
+        colors={[alpha(accent.primary, isDark ? 0.22 : 0.12), 'transparent']}
+        start={{ x: 0, y: 0 }}
+        end={{ x: 1, y: 1 }}
+        style={styles.tileWash}
+      />
+      <View style={[styles.tileIcon, { backgroundColor: isDark ? alpha(accent.primary, 0.2) : accent.surface }]}>
+        <Icon size={20} color={accent.primary} strokeWidth={2.1} />
       </View>
-      <View style={styles.gatewayCopy}>
-        <Text style={[styles.gatewayTitle, { color: colors.ink }]} numberOfLines={1}>
-          {meta.title}
-        </Text>
-        <Text style={[styles.gatewayArabic, { color: accent.primary }]} numberOfLines={1}>
-          {meta.titleAr}
-        </Text>
-        <Small color={colors.inkMuted} numberOfLines={2} style={styles.gatewayBlurb}>
-          {meta.conceptTagline}
+      <Text style={[styles.tileTitle, { color: colors.ink }]} numberOfLines={2}>
+        {meta.shortTitle}
+      </Text>
+      <Text style={[styles.tileArabic, { color: accent.primary }]} numberOfLines={1}>
+        {meta.titleAr}
+      </Text>
+      <Caption color={colors.inkMuted} style={styles.tileCount}>
+        {count} {meta.countLabel.toLowerCase()}
+      </Caption>
+      <View style={styles.tileFooter}>
+        <Small color={colors.inkSubtle} numberOfLines={1} style={styles.tileTag}>
+          {meta.conceptTagline.split('&')[0]?.trim() ?? meta.subtitle}
         </Small>
-        <Caption color={colors.inkSubtle} style={styles.gatewayCount}>
-          {count} {meta.countLabel.toLowerCase()}
-        </Caption>
+        <ArrowRight size={14} color={accent.primary} />
       </View>
-      <ArrowRight size={18} color={accent.primary} />
     </Pressable>
   );
 }
 
-/** Explore: calm category gateways, then a focused shelf for the section you open. */
+/** Explore: one clear catalog home, then a focused shelf inside each collection. */
 export default function ExploreScreen() {
   const { colors, isDark } = useTheme();
   const { padX, pillEndPad, screenContent } = useMobileLayout();
@@ -192,7 +199,7 @@ export default function ExploreScreen() {
   const searching = query.trim().length > 0;
   const showPathShelf =
     !searching && (selectedSection === 'seerah-shamail' || selectedSection === 'qisas-al-quran');
-  const showGroupedBrowse = selectedSection === 'all' && !searching;
+  const showCatalogHome = selectedSection === 'all' && !searching;
   const activeMeta = selectedSection !== 'all' ? sectionsMeta[selectedSection] : null;
   const accent = selectedSection !== 'all' ? sectionAccent(selectedSection, isDark) : null;
 
@@ -287,14 +294,30 @@ export default function ExploreScreen() {
         keyboardShouldPersistTaps="handled"
         showsVerticalScrollIndicator={false}
       >
-        <Row justify="space-between" align="center" style={styles.header}>
-          <View style={styles.brandBlock}>
-            <Overline color={colors.emerald}>Discover</Overline>
-            <Text style={[styles.brand, { color: colors.ink }]}>Explore</Text>
-            <Caption color={colors.inkMuted}>Four collections · {stories.length} stories</Caption>
-          </View>
-          <ModeToggle />
-        </Row>
+        <View style={styles.hero}>
+          <LinearGradient
+            colors={
+              isDark
+                ? [alpha(colors.emerald, 0.22), alpha(colors.gold, 0.08), 'transparent']
+                : [alpha('#047857', 0.14), alpha('#D97706', 0.06), 'transparent']
+            }
+            start={{ x: 0, y: 0 }}
+            end={{ x: 1, y: 1 }}
+            style={styles.heroWash}
+          />
+          <Row justify="space-between" align="flex-start" style={styles.header}>
+            <View style={styles.brandBlock}>
+              <Text style={[styles.brand, { color: colors.ink }]}>Explore</Text>
+              <ArabicInline color={colors.emerald} style={styles.brandAr} align="left">
+                استكشف
+              </ArabicInline>
+              <Body color={colors.inkMuted} style={styles.brandLead}>
+                Four paths through the stories — prophets, Quran, seerah, and companions.
+              </Body>
+            </View>
+            <ModeToggle />
+          </Row>
+        </View>
 
         <View
           style={[
@@ -398,7 +421,7 @@ export default function ExploreScreen() {
           </View>
         ) : null}
 
-        {!showGroupedBrowse ? (
+        {!showCatalogHome ? (
           <ScrollView
             horizontal
             showsHorizontalScrollIndicator={false}
@@ -424,10 +447,13 @@ export default function ExploreScreen() {
           </ScrollView>
         ) : null}
 
-        {showGroupedBrowse ? (
-          <View style={styles.gatewayList}>
+        {showCatalogHome ? (
+          <View style={styles.catalog}>
             <Row justify="space-between" align="center" style={styles.sectionHead}>
-              <Overline>Collections</Overline>
+              <View style={styles.sectionHeadCopy}>
+                <Overline color={colors.emerald}>Collections</Overline>
+                <Caption color={colors.inkMuted}>{stories.length} stories ready to read</Caption>
+              </View>
               <Pressable
                 onPress={surpriseMe}
                 accessibilityRole="button"
@@ -438,14 +464,16 @@ export default function ExploreScreen() {
                 <Caption color={colors.gold}>Surprise me</Caption>
               </Pressable>
             </Row>
-            {SECTION_ORDER.map((slug) => (
-              <SectionGateway
-                key={slug}
-                slug={slug}
-                count={sectionCounts[slug]}
-                onOpen={() => setSelectedSection(slug)}
-              />
-            ))}
+            <View style={styles.tileGrid}>
+              {SECTION_ORDER.map((slug) => (
+                <CollectionTile
+                  key={slug}
+                  slug={slug}
+                  count={sectionCounts[slug]}
+                  onOpen={() => setSelectedSection(slug)}
+                />
+              ))}
+            </View>
           </View>
         ) : null}
 
@@ -462,6 +490,7 @@ export default function ExploreScreen() {
             </Pressable>
             <Overline color={accent.primary}>{activeMeta.subtitle}</Overline>
             <Text style={[styles.sectionTitle, { color: colors.ink }]}>{activeMeta.title}</Text>
+            <Text style={[styles.sectionArabic, { color: accent.primary }]}>{activeMeta.titleAr}</Text>
             <Body color={colors.inkMuted} style={styles.sectionBody}>
               {activeMeta.description}
             </Body>
@@ -500,7 +529,7 @@ export default function ExploreScreen() {
         ) : null}
         {selectedSection === 'sahabah' ? <SahabahRoster onSelect={openSahabahStories} /> : null}
 
-        {filteredStories.length === 0 && !showPathShelf && !showGroupedBrowse ? (
+        {filteredStories.length === 0 && !showPathShelf && !showCatalogHome ? (
           <EmptyState
             icon={mediaFilter === 'audio' ? Headphones : SearchX}
             title={mediaFilter === 'audio' ? 'Listening is incoming' : 'Nothing found'}
@@ -513,7 +542,11 @@ export default function ExploreScreen() {
             onAction={resetAll}
             gradient={emeraldGradient}
           />
-        ) : searching || (selectedSection !== 'all' && !showPathShelf && selectedSection !== 'qisas-al-anbiya' && selectedSection !== 'sahabah') ? (
+        ) : searching ||
+          (selectedSection !== 'all' &&
+            !showPathShelf &&
+            selectedSection !== 'qisas-al-anbiya' &&
+            selectedSection !== 'sahabah') ? (
           <View style={styles.list}>
             {searching ? (
               <Overline style={styles.resultsLabel}>
@@ -532,7 +565,9 @@ export default function ExploreScreen() {
           </View>
         ) : null}
 
-        {selectedSection !== 'all' && !searching && (selectedSection === 'qisas-al-anbiya' || selectedSection === 'sahabah') ? (
+        {selectedSection !== 'all' &&
+        !searching &&
+        (selectedSection === 'qisas-al-anbiya' || selectedSection === 'sahabah') ? (
           <Caption color={colors.inkSubtle} style={styles.footerHint}>
             Tap a name to open their story.
           </Caption>
@@ -555,15 +590,26 @@ const styles = StyleSheet.create({
   screen: { flex: 1 },
   scroll: { flex: 1 },
   content: { gap: 0 },
-  header: { marginBottom: 16 },
-  brandBlock: { flex: 1, minWidth: 0, gap: 2 },
+  hero: {
+    marginHorizontal: -4,
+    marginBottom: 10,
+    borderRadius: radius.xl,
+    overflow: 'hidden',
+  },
+  heroWash: {
+    ...StyleSheet.absoluteFill,
+  },
+  header: { marginBottom: 6, paddingHorizontal: 4, paddingTop: 4 },
+  brandBlock: { flex: 1, minWidth: 0, gap: 2, paddingRight: 8 },
   brand: {
     fontFamily: DISPLAY_FONT_FAMILY,
-    fontSize: 28,
-    lineHeight: 34,
+    fontSize: 32,
+    lineHeight: 38,
     fontWeight: '800',
-    letterSpacing: -0.5,
+    letterSpacing: -0.6,
   },
+  brandAr: { fontSize: 18, lineHeight: 30 },
+  brandLead: { marginTop: 4, lineHeight: 20, maxWidth: 280 },
   search: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -599,40 +645,60 @@ const styles = StyleSheet.create({
   filterGroup: { marginBottom: 12, flexWrap: 'wrap' },
   filterGroupLast: { flexWrap: 'wrap' },
   pillsContent: { gap: 8, paddingBottom: 14 },
-  sectionHead: { marginBottom: 12 },
+  catalog: { marginBottom: 8 },
+  sectionHead: { marginBottom: 14 },
+  sectionHeadCopy: { gap: 2 },
   surprise: { flexDirection: 'row', alignItems: 'center', gap: 5 },
-  gatewayList: { gap: 12, marginBottom: 8 },
-  gateway: {
+  tileGrid: {
     flexDirection: 'row',
-    alignItems: 'center',
-    gap: 12,
+    flexWrap: 'wrap',
+    gap: 10,
+  },
+  tile: {
+    width: '48%',
+    flexGrow: 1,
+    flexBasis: '47%',
+    maxWidth: '49%',
+    minHeight: 156,
     borderWidth: 1,
     borderRadius: radius.xl,
-    paddingVertical: 14,
-    paddingRight: 14,
-    paddingLeft: 0,
+    padding: 14,
     overflow: 'hidden',
+    gap: 4,
   },
-  gatewayAccent: { width: 4, alignSelf: 'stretch', borderTopRightRadius: 2, borderBottomRightRadius: 2 },
-  gatewayIcon: {
-    width: 46,
-    height: 46,
+  tileWash: {
+    ...StyleSheet.absoluteFill,
+  },
+  tileIcon: {
+    width: 40,
+    height: 40,
     borderRadius: radius.lg,
     alignItems: 'center',
     justifyContent: 'center',
-    marginLeft: 12,
+    marginBottom: 6,
   },
-  gatewayCopy: { flex: 1, minWidth: 0, gap: 2 },
-  gatewayTitle: {
+  tileTitle: {
     fontFamily: DISPLAY_FONT_FAMILY,
-    fontSize: 17,
+    fontSize: 18,
     lineHeight: 22,
     fontWeight: '800',
-    letterSpacing: -0.2,
+    letterSpacing: -0.3,
   },
-  gatewayArabic: { fontSize: 13, lineHeight: 20, textAlign: 'left' },
-  gatewayBlurb: { marginTop: 2 },
-  gatewayCount: { marginTop: 4, fontWeight: '700' },
+  tileArabic: {
+    fontSize: 13,
+    lineHeight: 20,
+    textAlign: 'left',
+  },
+  tileCount: { fontWeight: '700', marginTop: 2 },
+  tileFooter: {
+    marginTop: 'auto',
+    paddingTop: 8,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    gap: 6,
+  },
+  tileTag: { flex: 1, minWidth: 0 },
   sectionHero: { marginBottom: 16, gap: 4 },
   backRow: { flexDirection: 'row', alignItems: 'center', gap: 2, marginBottom: 8, alignSelf: 'flex-start' },
   sectionTitle: {
@@ -641,6 +707,11 @@ const styles = StyleSheet.create({
     lineHeight: 32,
     fontWeight: '800',
     letterSpacing: -0.4,
+  },
+  sectionArabic: {
+    fontSize: 16,
+    lineHeight: 26,
+    textAlign: 'left',
   },
   sectionBody: { marginTop: 4, lineHeight: 22 },
   sectionMeta: { marginTop: 10 },

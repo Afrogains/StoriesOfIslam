@@ -246,87 +246,90 @@ export default function HomeScreen() {
 
         <FeaturedHadithCard />
 
-        {continueStory ? (
-          <Pressable
-            onPress={openResume}
-            accessibilityRole="button"
-            accessibilityLabel={`Continue reading ${continueStory.title}, ${formatReadingPercent(bookmark.percent)}${bookmark.heading ? `, last section ${bookmark.heading}` : ''}${bookmark.line ? `, last line ${bookmark.line}` : ''}`}
-            style={({ pressed }) => [
-              styles.continueCard,
-              {
-                backgroundColor: colors.card,
-                borderColor: colors.border,
-                opacity: pressed ? 0.9 : 1,
-              },
-              shadow('sm', isDark),
-            ]}
-          >
-            <Row justify="space-between" align="center">
-              <Overline color={colors.emerald}>Continue reading</Overline>
-              <Caption color={colors.emerald} style={styles.continuePercent}>
-                {formatReadingPercent(bookmark.percent)}
-              </Caption>
-            </Row>
-            <BodyStrong style={styles.continueTitle} numberOfLines={2}>
-              {continueStory.title}
-            </BodyStrong>
-            <Small color={colors.inkMuted} numberOfLines={1}>
-              {bookmark.heading
-                ? `Last section · ${bookmark.heading}`
-                : `${continueStory.figureName}${bookmark.y > 0 ? ' · in progress' : ''}`}
-            </Small>
-            {bookmark.line ? (
-              <View
-                style={[
-                  styles.lastLineBox,
-                  {
-                    backgroundColor: isDark ? colors.cardAlt : colors.subtleBg,
-                    borderLeftColor: colors.gold,
-                  },
-                ]}
-                accessibilityLabel={`Last line read: ${bookmark.line}`}
-              >
-                <Caption color={colors.gold} style={styles.lastLineLabel}>
-                  Last line read
-                </Caption>
-                <Body numberOfLines={3} style={styles.lastLineText}>
-                  {bookmark.line}
-                </Body>
-              </View>
-            ) : (
-              <Caption color={colors.inkSubtle} numberOfLines={1}>
-                {sectionsMeta[continueStory.sectionSlug]?.title}
-              </Caption>
-            )}
-            <Row align="center" gap={10}>
-              <View style={styles.continueBar}>
-                <ProgressBar
-                  value={bookmark.percent}
-                  gradient={brandGradients.gold[isDark ? 'dark' : 'light']}
-                  height={5}
-                />
-              </View>
-              <Caption color={colors.inkMuted} style={styles.continuePercentTick}>
-                {formatReadingPercent(bookmark.percent)}
-              </Caption>
-            </Row>
-            <Row gap={7} style={styles.continueAction} align="center">
-              <BookOpen size={16} color={colors.emerald} strokeWidth={2.25} />
-              <BodyStrong color={colors.emerald} style={styles.continueActionLabel}>
-                Resume reading
-              </BodyStrong>
-            </Row>
-          </Pressable>
-        ) : null}
-
-
         <CollapsiblePanel
           storageKey="progress"
           title="Your progress"
-          summary={`${savedCount} saved · ${quizSummary.chapters} chapter ${quizSummary.chapters === 1 ? 'check' : 'checks'}${quizSummary.chapters ? ` · ${Math.round(quizSummary.accuracy * 100)}% correct` : ''}`}
+          summary={
+            continueStory
+              ? `Resume · ${continueStory.title} · ${formatReadingPercent(bookmark.percent)}`
+              : `${savedCount} saved · ${quizSummary.chapters} chapter ${quizSummary.chapters === 1 ? 'check' : 'checks'}${quizSummary.chapters ? ` · ${Math.round(quizSummary.accuracy * 100)}% correct` : ''}`
+          }
           icon={TrendingUp}
           tint={colors.gold}
         >
+          {continueStory ? (
+            <Pressable
+              onPress={openResume}
+              accessibilityRole="button"
+              accessibilityLabel={`Continue reading ${continueStory.title}, ${formatReadingPercent(bookmark.percent)}${bookmark.heading ? `, last section ${bookmark.heading}` : ''}${bookmark.line ? `, last line ${bookmark.line}` : ''}`}
+              style={({ pressed }) => [
+                styles.continueCard,
+                {
+                  backgroundColor: colors.card,
+                  borderColor: colors.border,
+                  opacity: pressed ? 0.9 : 1,
+                },
+                shadow('sm', isDark),
+              ]}
+            >
+              <Row justify="space-between" align="center">
+                <Overline color={colors.emerald}>Continue reading</Overline>
+                <Caption color={colors.emerald} style={styles.continuePercent}>
+                  {formatReadingPercent(bookmark.percent)}
+                </Caption>
+              </Row>
+              <BodyStrong style={styles.continueTitle} numberOfLines={2}>
+                {continueStory.title}
+              </BodyStrong>
+              <Small color={colors.inkMuted} numberOfLines={1}>
+                {bookmark.heading
+                  ? `Last section · ${bookmark.heading}`
+                  : `${continueStory.figureName}${bookmark.y > 0 ? ' · in progress' : ''}`}
+              </Small>
+              {bookmark.line ? (
+                <View
+                  style={[
+                    styles.lastLineBox,
+                    {
+                      backgroundColor: isDark ? colors.cardAlt : colors.subtleBg,
+                      borderLeftColor: colors.gold,
+                    },
+                  ]}
+                  accessibilityLabel={`Last line read: ${bookmark.line}`}
+                >
+                  <Caption color={colors.gold} style={styles.lastLineLabel}>
+                    Last line read
+                  </Caption>
+                  <Body numberOfLines={3} style={styles.lastLineText}>
+                    {bookmark.line}
+                  </Body>
+                </View>
+              ) : (
+                <Caption color={colors.inkSubtle} numberOfLines={1}>
+                  {sectionsMeta[continueStory.sectionSlug]?.title}
+                </Caption>
+              )}
+              <Row align="center" gap={10}>
+                <View style={styles.continueBar}>
+                  <ProgressBar
+                    value={bookmark.percent}
+                    gradient={brandGradients.gold[isDark ? 'dark' : 'light']}
+                    height={5}
+                  />
+                </View>
+                <Caption color={colors.inkMuted} style={styles.continuePercentTick}>
+                  {formatReadingPercent(bookmark.percent)}
+                </Caption>
+              </Row>
+              <Row gap={7} style={styles.continueAction} align="center">
+                <BookOpen size={16} color={colors.emerald} strokeWidth={2.25} />
+                <BodyStrong color={colors.emerald} style={styles.continueActionLabel}>
+                  Resume reading
+                </BodyStrong>
+              </Row>
+            </Pressable>
+          ) : null}
+
           <View style={styles.metricsGrid}>
             {metrics.map((metric) => {
               const Icon = metric.icon;
@@ -428,7 +431,7 @@ const styles = StyleSheet.create({
     borderRadius: radius.xl,
     padding: 16,
     gap: 8,
-    marginBottom: 14,
+    marginBottom: 12,
   },
   continueTitle: { fontSize: 15, lineHeight: 21 },
   continuePercent: { fontWeight: '800' },

@@ -95,7 +95,7 @@ export default function NamesScreen() {
           eyebrow="Asma’ul Husna"
           title="The Names"
           arabic="الأسماء الحسنى"
-          subtitle="Study notes only — read the disclaimer below."
+          subtitle="Study notes only — Stories of Islam owns none of this data."
         />
         <View
           style={[
