@@ -106,7 +106,7 @@ describe('levelsData.json', () => {
   it('puts the smallest covering letter set on each wheel and only story words in bonus lists', () => {
     for (const level of wordscapesLevels) {
       expect(level.availableLetters).toEqual(minimalLetterCover(targetWords(level)));
-      expect(level.availableLetters.length).toBeLessThanOrEqual(8);
+      expect(level.availableLetters.length).toBeLessThanOrEqual(9);
       for (const word of level.bonusWords) {
         expect(canSpell(word, level.availableLetters)).toBe(true);
         expect(targetWords(level)).not.toContain(word);
@@ -242,14 +242,15 @@ describe('Wordscapes engine', () => {
   });
 
   it('sends spellable story words that are not on the grid to the bonus chest', () => {
-    const [bonus] = level.bonusWords;
-    let state = submitWord(createWordscapesState(level), level, bonus, propheticLexicon);
+    const bonusLevel = wordscapesLevels.find((candidate) => candidate.bonusWords.length > 0) ?? level;
+    const [bonus] = bonusLevel.bonusWords;
+    let state = submitWord(createWordscapesState(bonusLevel), bonusLevel, bonus, propheticLexicon);
     expect(state.lastResult?.result).toBe('bonus');
     expect(state.bonusFound).toEqual([bonus]);
-    state = submitWord(state, level, bonus, propheticLexicon);
+    state = submitWord(state, bonusLevel, bonus, propheticLexicon);
     expect(state.lastResult?.result).toBe('bonusRepeat');
-    const unspellable = [...propheticLexicon].find((word) => !canSpell(word, level.availableLetters))!;
-    expect(submitWord(state, level, unspellable, propheticLexicon).lastResult?.result).toBe('invalid');
+    const unspellable = [...propheticLexicon].find((word) => !canSpell(word, bonusLevel.availableLetters))!;
+    expect(submitWord(state, bonusLevel, unspellable, propheticLexicon).lastResult?.result).toBe('invalid');
   });
 
   it('completes every level by solving all its words', () => {

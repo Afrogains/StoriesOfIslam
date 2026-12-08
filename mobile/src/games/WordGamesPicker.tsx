@@ -11,14 +11,14 @@ const GAMES = [
     key: 'bubbles' as const,
     title: 'Prophetic Word Bubbles',
     blurb: 'Pop letter bubbles to spell the words of each Prophet’s story.',
-    meta: `${bubbleLevels.length} stories · Adam to Muhammad ﷺ`,
+    meta: `${bubbleLevels.length} prophets · Adam to Muhammad ﷺ`,
     icon: CircleDot,
   },
   {
     key: 'wordscapes' as const,
     title: 'Prophetic Wordscapes',
     blurb: 'Swipe the letter wheel to fill a crossword and unlock chapter takeaways.',
-    meta: `${wordscapesChapters.length} chapters · ${wordscapesLevels.length} levels`,
+    meta: `${wordscapesChapters.length} prophets · ${wordscapesLevels.length} levels`,
     icon: Grid3x3,
   },
 ];

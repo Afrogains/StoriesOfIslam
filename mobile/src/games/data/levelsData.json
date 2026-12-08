@@ -58,6 +58,65 @@
         "source": "Quran 2:30–37, 7:11–25, 15:26–33"
       },
       {
+        "levelId": "bb-idris",
+        "prophetTheme": "Prophet Idris",
+        "storyClue": "A truthful prophet who called people back to Adam’s religion when tawhid began to fade.",
+        "availableLetters": [
+          "A",
+          "A",
+          "C",
+          "D",
+          "D",
+          "E",
+          "E",
+          "H",
+          "I",
+          "I",
+          "I",
+          "I",
+          "P",
+          "P",
+          "R",
+          "R",
+          "R",
+          "R",
+          "R",
+          "R",
+          "S",
+          "S",
+          "S",
+          "T",
+          "T",
+          "T",
+          "U",
+          "Y"
+        ],
+        "targetWords": [
+          {
+            "word": "IDRIS",
+            "clue": "A truthful prophet raised to a high station (19:56–57)"
+          },
+          {
+            "word": "RAISED",
+            "clue": "Allah raised him to a high place (19:57)"
+          },
+          {
+            "word": "TRUTH",
+            "clue": "He called people back to Adam’s religion of truth"
+          },
+          {
+            "word": "PRAYER",
+            "clue": "Among the acts of worship he taught"
+          },
+          {
+            "word": "SCRIPT",
+            "clue": "Ibn Kathir relates his connection with writing and wisdom"
+          }
+        ],
+        "postLevelTakeaway": "Idris was truthful and patient. Allah raises those who call to tawhid with sincerity, even when few listen.",
+        "source": "Quran 19:56–57; Ibn Kathir, Stories of the Prophets"
+      },
+      {
         "levelId": "bb-nuh",
         "prophetTheme": "Prophet Nuh",
         "storyClue": "For 950 years he called his people to Allah. Then came the command: build the ship under Our eyes.",
@@ -110,6 +169,114 @@
         "source": "Quran 11:25–49, 29:14, 54:9–15"
       },
       {
+        "levelId": "bb-hud",
+        "prophetTheme": "Prophet Hud",
+        "storyClue": "Sent to ‘Ad — tall builders proud of gardens and towers — to worship Allah alone.",
+        "availableLetters": [
+          "A",
+          "A",
+          "D",
+          "D",
+          "D",
+          "D",
+          "E",
+          "E",
+          "G",
+          "H",
+          "I",
+          "N",
+          "N",
+          "O",
+          "R",
+          "R",
+          "S",
+          "S",
+          "T",
+          "U",
+          "W",
+          "W"
+        ],
+        "targetWords": [
+          {
+            "word": "HUD",
+            "clue": "Prophet sent to the people of ‘Ad (7:65)"
+          },
+          {
+            "word": "AD",
+            "clue": "The powerful tribe between Yemen and Oman"
+          },
+          {
+            "word": "WIND",
+            "clue": "A furious wind destroyed the rejectors (69:6–7)"
+          },
+          {
+            "word": "TOWERS",
+            "clue": "They were proud builders of lofty structures (26:128)"
+          },
+          {
+            "word": "GARDENS",
+            "clue": "Blessings they enjoyed before they grew arrogant"
+          }
+        ],
+        "postLevelTakeaway": "‘Ad’s strength and towers could not stop the wind of Allah’s punishment. Power without tawhid is a trap.",
+        "source": "Quran 7:65–72, 69:6–8"
+      },
+      {
+        "levelId": "bb-salih",
+        "prophetTheme": "Prophet Salih",
+        "storyClue": "Sent to Thamud, who carved homes in rock and were tested with the she-camel of Allah.",
+        "availableLetters": [
+          "A",
+          "A",
+          "A",
+          "C",
+          "C",
+          "D",
+          "E",
+          "G",
+          "H",
+          "H",
+          "I",
+          "I",
+          "K",
+          "L",
+          "L",
+          "M",
+          "M",
+          "N",
+          "O",
+          "R",
+          "S",
+          "S",
+          "T",
+          "U"
+        ],
+        "targetWords": [
+          {
+            "word": "SALIH",
+            "clue": "Prophet sent to Thamud (7:73)"
+          },
+          {
+            "word": "THAMUD",
+            "clue": "The people who carved homes in the rock"
+          },
+          {
+            "word": "CAMEL",
+            "clue": "The she-camel of Allah, a clear sign (7:73)"
+          },
+          {
+            "word": "ROCK",
+            "clue": "They carved elegant homes in the rocky hills (7:74)"
+          },
+          {
+            "word": "SIGN",
+            "clue": "The she-camel was a clear sign for them"
+          }
+        ],
+        "postLevelTakeaway": "They hamstrung the she-camel after asking for a sign. Demanding miracles while planning disobedience invites ruin.",
+        "source": "Quran 7:73–79, 11:61–68"
+      },
+      {
         "levelId": "bb-ibrahim",
         "prophetTheme": "Prophet Ibrahim",
         "storyClue": "A young man broke his people's idols, left the biggest standing, and was thrown into a blazing fire.",
@@ -158,6 +325,287 @@
         ],
         "postLevelTakeaway": "'O fire, be coolness and safety upon Ibrahim' (21:69). Whoever stands for Tawhid and relies on Allah is never abandoned by Him.",
         "source": "Quran 21:51–70, 37:99–111; Ibn Kathir, Stories of the Prophets"
+      },
+      {
+        "levelId": "bb-ismail",
+        "prophetTheme": "Prophet Isma‘il",
+        "storyClue": "Left with Hajar in the barren valley of Makkah, where Zamzam sprang forth by Allah’s mercy.",
+        "availableLetters": [
+          "A",
+          "A",
+          "A",
+          "A",
+          "A",
+          "A",
+          "A",
+          "A",
+          "B",
+          "E",
+          "E",
+          "H",
+          "J",
+          "K",
+          "L",
+          "L",
+          "L",
+          "L",
+          "M",
+          "M",
+          "R",
+          "V",
+          "W",
+          "Y",
+          "Z",
+          "Z"
+        ],
+        "targetWords": [
+          {
+            "word": "HAJAR",
+            "clue": "His mother, left with him in the barren valley"
+          },
+          {
+            "word": "ZAMZAM",
+            "clue": "The well that sprang forth for them in Makkah"
+          },
+          {
+            "word": "WELL",
+            "clue": "The water Allah provided in the desert"
+          },
+          {
+            "word": "VALLEY",
+            "clue": "The barren valley of Makkah where they settled"
+          },
+          {
+            "word": "KAABA",
+            "clue": "Ibrahim and Isma‘il raised its foundations (2:127)"
+          }
+        ],
+        "postLevelTakeaway": "Hajar ran between Safa and Marwah in trust. Allah provides for those who obey even in a barren valley.",
+        "source": "Quran 2:127–129, 14:37; Ibn Kathir"
+      },
+      {
+        "levelId": "bb-ishaq",
+        "prophetTheme": "Prophet Ishaq",
+        "storyClue": "Glad tidings of a son came to Ibrahim and Sarah in old age — a prophet in the line of guidance.",
+        "availableLetters": [
+          "A",
+          "A",
+          "A",
+          "A",
+          "B",
+          "B",
+          "E",
+          "H",
+          "H",
+          "I",
+          "L",
+          "N",
+          "O",
+          "Q",
+          "Q",
+          "R",
+          "S",
+          "S",
+          "S",
+          "S",
+          "S",
+          "U",
+          "Y"
+        ],
+        "targetWords": [
+          {
+            "word": "ISHAQ",
+            "clue": "Son of Ibrahim; glad tidings in old age (11:71)"
+          },
+          {
+            "word": "SARAH",
+            "clue": "His mother, who received the glad tidings"
+          },
+          {
+            "word": "SON",
+            "clue": "The promised child after long waiting"
+          },
+          {
+            "word": "YAQUB",
+            "clue": "His son, also called Israel"
+          },
+          {
+            "word": "BLESS",
+            "clue": "Allah’s blessing continued in his line"
+          }
+        ],
+        "postLevelTakeaway": "Glad tidings came when hope seemed gone. Allah’s promise is not bound by what people call impossible.",
+        "source": "Quran 11:69–73, 37:112–113"
+      },
+      {
+        "levelId": "bb-yaqub",
+        "prophetTheme": "Prophet Yaqub",
+        "storyClue": "Also called Israel; he wept for Yusuf yet never lost hope in Allah’s relief.",
+        "availableLetters": [
+          "A",
+          "A",
+          "B",
+          "E",
+          "E",
+          "H",
+          "H",
+          "I",
+          "I",
+          "L",
+          "N",
+          "O",
+          "O",
+          "P",
+          "Q",
+          "R",
+          "R",
+          "S",
+          "S",
+          "S",
+          "S",
+          "T",
+          "U",
+          "Y"
+        ],
+        "targetWords": [
+          {
+            "word": "YAQUB",
+            "clue": "Also called Israel; father of the twelve tribes"
+          },
+          {
+            "word": "ISRAEL",
+            "clue": "The name by which he is also known"
+          },
+          {
+            "word": "SONS",
+            "clue": "Father of the sons who became the tribes"
+          },
+          {
+            "word": "SHIRT",
+            "clue": "Yusuf’s shirt restored his sight (12:96)"
+          },
+          {
+            "word": "HOPE",
+            "clue": "He never despaired of Allah’s relief (12:87)"
+          }
+        ],
+        "postLevelTakeaway": "'No one despairs of relief from Allah except the disbelieving people' (12:87). Long grief can still hold certainty.",
+        "source": "Quran 12:83–98"
+      },
+      {
+        "levelId": "bb-lut",
+        "prophetTheme": "Prophet Lut",
+        "storyClue": "He called Sodom to purity. Angels came as guests before the city was overturned.",
+        "availableLetters": [
+          "A",
+          "D",
+          "E",
+          "E",
+          "E",
+          "G",
+          "G",
+          "L",
+          "L",
+          "M",
+          "N",
+          "N",
+          "O",
+          "O",
+          "O",
+          "S",
+          "S",
+          "S",
+          "S",
+          "S",
+          "T",
+          "T",
+          "T",
+          "U",
+          "U"
+        ],
+        "targetWords": [
+          {
+            "word": "LUT",
+            "clue": "Prophet sent to the people of Sodom (7:80)"
+          },
+          {
+            "word": "SODOM",
+            "clue": "The city known for open immorality"
+          },
+          {
+            "word": "ANGELS",
+            "clue": "Came as guests before the city’s destruction"
+          },
+          {
+            "word": "STONE",
+            "clue": "A shower of stones ruined the town (11:82)"
+          },
+          {
+            "word": "GUESTS",
+            "clue": "His people rushed toward his guests"
+          }
+        ],
+        "postLevelTakeaway": "Mocking purity and rejecting a prophet after clear warning invite destruction — yet Allah saves those who believe.",
+        "source": "Quran 11:77–83, 15:61–77"
+      },
+      {
+        "levelId": "bb-shuaib",
+        "prophetTheme": "Prophet Shu‘aib",
+        "storyClue": "He warned Madyan: worship Allah, and give full measure and weight.",
+        "availableLetters": [
+          "A",
+          "A",
+          "A",
+          "A",
+          "A",
+          "B",
+          "C",
+          "D",
+          "D",
+          "E",
+          "E",
+          "E",
+          "G",
+          "H",
+          "H",
+          "I",
+          "I",
+          "L",
+          "M",
+          "N",
+          "R",
+          "S",
+          "S",
+          "T",
+          "T",
+          "U",
+          "W",
+          "Y"
+        ],
+        "targetWords": [
+          {
+            "word": "SHUAIB",
+            "clue": "Prophet sent to Madyan (7:85)"
+          },
+          {
+            "word": "MADYAN",
+            "clue": "His people, warned about dishonest trade"
+          },
+          {
+            "word": "SCALE",
+            "clue": "Give full measure and weigh with justice (7:85)"
+          },
+          {
+            "word": "WEIGHT",
+            "clue": "Do not withhold from people what is theirs"
+          },
+          {
+            "word": "TRADE",
+            "clue": "He forbade corruption in the marketplace"
+          }
+        ],
+        "postLevelTakeaway": "Dishonest scales are not a small sin. Faith that does not reform trade and trust is incomplete.",
+        "source": "Quran 7:85–93, 11:84–95"
       },
       {
         "levelId": "bb-yusuf",
@@ -213,6 +661,178 @@
         ],
         "postLevelTakeaway": "Through the well, slavery and prison Yusuf kept patience and chastity. At the height of power he forgave: 'No blame upon you today' (12:92).",
         "source": "Quran, Surah Yusuf (12)"
+      },
+      {
+        "levelId": "bb-ayyub",
+        "prophetTheme": "Prophet Ayyub",
+        "storyClue": "Blessed, then severely tested in health and wealth — he remained patient and called on Allah.",
+        "availableLetters": [
+          "A",
+          "A",
+          "A",
+          "A",
+          "B",
+          "C",
+          "E",
+          "E",
+          "E",
+          "H",
+          "I",
+          "I",
+          "L",
+          "L",
+          "M",
+          "N",
+          "P",
+          "R",
+          "R",
+          "T",
+          "T",
+          "T",
+          "T",
+          "U",
+          "W",
+          "Y",
+          "Y",
+          "Y"
+        ],
+        "targetWords": [
+          {
+            "word": "AYYUB",
+            "clue": "The patient prophet tested in health and wealth"
+          },
+          {
+            "word": "TRIAL",
+            "clue": "Severe trial struck his health, property and children"
+          },
+          {
+            "word": "PATIENT",
+            "clue": "He remained patient without despair (21:83)"
+          },
+          {
+            "word": "WEALTH",
+            "clue": "Blessings that were taken, then restored"
+          },
+          {
+            "word": "MERCY",
+            "clue": "Allah is the Most Merciful of the merciful (21:83)"
+          }
+        ],
+        "postLevelTakeaway": "Harm touched him, yet he called on the Most Merciful. Patience is not silence of the heart; it is refusal to despair.",
+        "source": "Quran 21:83–84, 38:41–44"
+      },
+      {
+        "levelId": "bb-dhul-kifl",
+        "prophetTheme": "Prophet Dhul-Kifl",
+        "storyClue": "Mentioned among the patient; reports say he pledged to fast, pray and judge fairly.",
+        "availableLetters": [
+          "A",
+          "A",
+          "D",
+          "E",
+          "E",
+          "F",
+          "F",
+          "G",
+          "I",
+          "I",
+          "J",
+          "K",
+          "L",
+          "N",
+          "P",
+          "R",
+          "S",
+          "S",
+          "T",
+          "T",
+          "T",
+          "T",
+          "T",
+          "U",
+          "U"
+        ],
+        "targetWords": [
+          {
+            "word": "KIFL",
+            "clue": "Mentioned in the Quran among the patient (21:85)"
+          },
+          {
+            "word": "PATIENT",
+            "clue": "Counted with Isma‘il and Idris as of the patient"
+          },
+          {
+            "word": "JUDGE",
+            "clue": "Reports say he pledged to judge fairly"
+          },
+          {
+            "word": "FAST",
+            "clue": "He pledged to fast by day"
+          },
+          {
+            "word": "TRUST",
+            "clue": "He kept his pledge of night prayer and just judgment"
+          }
+        ],
+        "postLevelTakeaway": "Keeping a pledge of prayer, fasting and justice is itself a form of prophethood’s legacy of patience.",
+        "source": "Quran 21:85–86, 38:48"
+      },
+      {
+        "levelId": "bb-yunus",
+        "prophetTheme": "Prophet Yunus",
+        "storyClue": "He left his people in anger and boarded a laden ship. The lots were cast, and they fell against him.",
+        "availableLetters": [
+          "A",
+          "D",
+          "E",
+          "E",
+          "E",
+          "E",
+          "G",
+          "H",
+          "H",
+          "H",
+          "H",
+          "I",
+          "I",
+          "L",
+          "N",
+          "N",
+          "O",
+          "O",
+          "P",
+          "R",
+          "R",
+          "S",
+          "S",
+          "U",
+          "V",
+          "W"
+        ],
+        "targetWords": [
+          {
+            "word": "SHIP",
+            "clue": "Fully laden, he fled to it (37:140)"
+          },
+          {
+            "word": "WHALE",
+            "clue": "It swallowed him while he was blameworthy (37:142)"
+          },
+          {
+            "word": "SHORE",
+            "clue": "He was cast onto it, ill, on open land (37:145)"
+          },
+          {
+            "word": "GOURD",
+            "clue": "A plant Allah caused to grow over him (37:146)"
+          },
+          {
+            "word": "NINEVEH",
+            "clue": "His city, whose people believed and were spared (10:98), as Ibn Kathir names it"
+          }
+        ],
+        "postLevelTakeaway": "From three darknesses Yunus called: 'There is no god but You, glory be to You; I was among the wrongdoers' (21:87). No one is too far gone to call upon Allah.",
+        "source": "Quran 37:139–148, 21:87–88, 10:98"
       },
       {
         "levelId": "bb-musa",
@@ -271,11 +891,69 @@
         "source": "Quran 20:9–79, 26:52–68, 2:57"
       },
       {
-        "levelId": "bb-yunus",
-        "prophetTheme": "Prophet Yunus",
-        "storyClue": "He left his people in anger and boarded a laden ship. The lots were cast, and they fell against him.",
+        "levelId": "bb-harun",
+        "prophetTheme": "Prophet Harun",
+        "storyClue": "Musa’s brother, gifted with speech, who helped carry the message to Pharaoh.",
         "availableLetters": [
           "A",
+          "A",
+          "A",
+          "A",
+          "C",
+          "C",
+          "E",
+          "E",
+          "F",
+          "F",
+          "F",
+          "H",
+          "H",
+          "L",
+          "M",
+          "N",
+          "P",
+          "R",
+          "S",
+          "S",
+          "S",
+          "T",
+          "U",
+          "U"
+        ],
+        "targetWords": [
+          {
+            "word": "HARUN",
+            "clue": "Musa’s brother and supporter (20:29–32)"
+          },
+          {
+            "word": "MUSA",
+            "clue": "His brother, who asked Allah to strengthen him with Harun"
+          },
+          {
+            "word": "STAFF",
+            "clue": "Among the signs shown to Pharaoh"
+          },
+          {
+            "word": "CALF",
+            "clue": "The idol his people took while Musa was away (20:88)"
+          },
+          {
+            "word": "SPEECH",
+            "clue": "Gifted with eloquence to help carry the message"
+          }
+        ],
+        "postLevelTakeaway": "A supporting prophet matters. Musa asked for Harun so the message would be clear — teamwork in da‘wah is sunnah.",
+        "source": "Quran 20:29–36, 20:90–94"
+      },
+      {
+        "levelId": "bb-hizqeel",
+        "prophetTheme": "Prophet Hizqeel",
+        "storyClue": "Among those who called Israel when hearts grew hard — reports of the dead raised as a sign.",
+        "availableLetters": [
+          "A",
+          "A",
+          "A",
+          "B",
           "D",
           "E",
           "E",
@@ -283,49 +961,604 @@
           "E",
           "G",
           "H",
-          "H",
-          "H",
-          "H",
           "I",
           "I",
           "L",
+          "L",
           "N",
           "N",
+          "O",
+          "R",
+          "S",
+          "S",
+          "S",
+          "T",
+          "V",
+          "Y"
+        ],
+        "targetWords": [
+          {
+            "word": "BONES",
+            "clue": "Of a people caused to die, then raised as a sign"
+          },
+          {
+            "word": "DEATH",
+            "clue": "They fled death; Allah showed His power over it"
+          },
+          {
+            "word": "RAISE",
+            "clue": "Allah raised them so hearts would not stay hard"
+          },
+          {
+            "word": "VALLEY",
+            "clue": "Settings of the report of the dead raised"
+          },
+          {
+            "word": "SIGN",
+            "clue": "A sign so that people would know Allah’s power"
+          }
+        ],
+        "postLevelTakeaway": "Allah gives life to the dead. Hardened hearts need reminders that power over life and death belongs only to Him.",
+        "source": "Ibn Kathir, Stories of the Prophets"
+      },
+      {
+        "levelId": "bb-ilyas",
+        "prophetTheme": "Prophet Ilyas",
+        "storyClue": "He called his people away from Ba‘l back to the worship of Allah alone.",
+        "availableLetters": [
+          "A",
+          "A",
+          "A",
+          "A",
+          "A",
+          "A",
+          "B",
+          "D",
+          "I",
+          "I",
+          "I",
+          "L",
+          "L",
+          "L",
+          "L",
+          "N",
+          "O",
+          "R",
+          "R",
+          "S",
+          "T",
+          "Y"
+        ],
+        "targetWords": [
+          {
+            "word": "ILYAS",
+            "clue": "Prophet who called Israel away from Ba‘l (37:123)"
+          },
+          {
+            "word": "BAAL",
+            "clue": "The idol many had inclined to"
+          },
+          {
+            "word": "IDOL",
+            "clue": "He called them to abandon false gods"
+          },
+          {
+            "word": "RAIN",
+            "clue": "Allah’s help came against the idolaters’ claims"
+          },
+          {
+            "word": "ALTAR",
+            "clue": "Connected with the contest of truth against Ba‘l"
+          }
+        ],
+        "postLevelTakeaway": "Ilyas stood against Ba‘l when a nation preferred an idol. Tawhid sometimes means confronting popular falsehood.",
+        "source": "Quran 37:123–132"
+      },
+      {
+        "levelId": "bb-shammil",
+        "prophetTheme": "Prophet Shammil",
+        "storyClue": "He guided Israel when they asked for a king; Talut was appointed by Allah’s leave.",
+        "availableLetters": [
+          "A",
+          "A",
+          "A",
+          "E",
+          "F",
+          "G",
+          "H",
+          "I",
+          "I",
+          "I",
+          "J",
+          "K",
+          "L",
+          "L",
+          "N",
+          "R",
+          "R",
+          "T",
+          "T",
+          "T",
+          "T",
+          "U",
+          "U",
+          "V"
+        ],
+        "targetWords": [
+          {
+            "word": "TALUT",
+            "clue": "Appointed king by Allah’s leave (2:247)"
+          },
+          {
+            "word": "KING",
+            "clue": "The people asked for one to fight in Allah’s way"
+          },
+          {
+            "word": "RIVER",
+            "clue": "It tested their obedience before battle (2:249)"
+          },
+          {
+            "word": "JALUT",
+            "clue": "The enemy slain in the battle that followed"
+          },
+          {
+            "word": "FAITH",
+            "clue": "Few remained steadfast for the fight"
+          }
+        ],
+        "postLevelTakeaway": "Leadership is by Allah’s choice, and victory follows discipline — few drank from the river, yet they prevailed.",
+        "source": "Quran 2:246–251"
+      },
+      {
+        "levelId": "bb-dawud",
+        "prophetTheme": "Prophet Dawud",
+        "storyClue": "He slew Jalut, received kingdom and zabur, and glorified Allah with the mountains and birds.",
+        "availableLetters": [
+          "A",
+          "A",
+          "A",
+          "B",
+          "B",
+          "D",
+          "D",
+          "D",
+          "I",
+          "I",
+          "J",
+          "L",
+          "N",
+          "O",
+          "R",
+          "R",
+          "R",
+          "S",
+          "T",
+          "U",
+          "U",
+          "U",
+          "W",
+          "Z"
+        ],
+        "targetWords": [
+          {
+            "word": "DAWUD",
+            "clue": "He slew Jalut by Allah’s leave (2:251)"
+          },
+          {
+            "word": "JALUT",
+            "clue": "The giant enemy Dawud faced"
+          },
+          {
+            "word": "IRON",
+            "clue": "Made soft for his armor-making (34:10)"
+          },
+          {
+            "word": "BIRDS",
+            "clue": "Glorified Allah with him (34:10)"
+          },
+          {
+            "word": "ZABUR",
+            "clue": "The scripture given to Dawud (4:163)"
+          }
+        ],
+        "postLevelTakeaway": "Strength joined to remembrance: iron was soft for him, yet he remained a devoted worshipper.",
+        "source": "Quran 2:251, 34:10–11, 38:17–26"
+      },
+      {
+        "levelId": "bb-sulaiman",
+        "prophetTheme": "Prophet Sulaiman",
+        "storyClue": "He inherited a kingdom of wind, jinn and birds — and invited the Queen of Saba to Allah.",
+        "availableLetters": [
+          "B",
+          "D",
+          "D",
+          "E",
+          "E",
+          "H",
+          "H",
+          "I",
+          "I",
+          "I",
+          "J",
+          "N",
+          "N",
+          "N",
+          "N",
+          "O",
+          "O",
           "O",
           "O",
           "P",
           "R",
           "R",
           "S",
-          "S",
-          "U",
-          "V",
+          "T",
           "W"
         ],
         "targetWords": [
           {
-            "word": "SHIP",
-            "clue": "Fully laden, he fled to it (37:140)"
+            "word": "BIRDS",
+            "clue": "Allah taught him their speech (27:16)"
           },
           {
-            "word": "WHALE",
-            "clue": "It swallowed him while he was blameworthy (37:142)"
+            "word": "WIND",
+            "clue": "Subjected to his command (21:81)"
           },
           {
-            "word": "SHORE",
-            "clue": "He was cast onto it, ill, on open land (37:145)"
+            "word": "JINN",
+            "clue": "Subjected to work under his command (34:12)"
           },
           {
-            "word": "GOURD",
-            "clue": "A plant Allah caused to grow over him (37:146)"
+            "word": "HOOPOE",
+            "clue": "Brought news of the Queen of Saba (27:20–22)"
           },
           {
-            "word": "NINEVEH",
-            "clue": "His city, whose people believed and were spared (10:98), as Ibn Kathir names it"
+            "word": "THRONE",
+            "clue": "Of Bilqis, brought in an instant (27:40)"
           }
         ],
-        "postLevelTakeaway": "From three darknesses Yunus called: 'There is no god but You, glory be to You; I was among the wrongdoers' (21:87). No one is too far gone to call upon Allah.",
-        "source": "Quran 37:139–148, 21:87–88, 10:98"
+        "postLevelTakeaway": "Power used to invite, not to tyrannize. Bilqis submitted when she recognized the sign (27:44).",
+        "source": "Quran 27:15–44, 34:12–14"
+      },
+      {
+        "levelId": "bb-shia",
+        "prophetTheme": "Prophet Shi‘a",
+        "storyClue": "He warned Israel’s kings when injustice and idolatry spread.",
+        "availableLetters": [
+          "A",
+          "A",
+          "C",
+          "D",
+          "E",
+          "G",
+          "I",
+          "I",
+          "I",
+          "J",
+          "K",
+          "L",
+          "L",
+          "N",
+          "N",
+          "O",
+          "R",
+          "S",
+          "S",
+          "S",
+          "T",
+          "U",
+          "W",
+          "W"
+        ],
+        "targetWords": [
+          {
+            "word": "KINGS",
+            "clue": "He warned Israel’s kings when injustice spread"
+          },
+          {
+            "word": "LAW",
+            "clue": "He called them back to Allah’s law"
+          },
+          {
+            "word": "IDOLS",
+            "clue": "Idolatry that had spread among the people"
+          },
+          {
+            "word": "WARN",
+            "clue": "His mission was warning before humiliation"
+          },
+          {
+            "word": "JUSTICE",
+            "clue": "Neglecting revelation brings loss of justice"
+          }
+        ],
+        "postLevelTakeaway": "Neglecting revelation brings humiliation; returning to Allah’s law restores dignity.",
+        "source": "Ibn Kathir, Stories of the Prophets"
+      },
+      {
+        "levelId": "bb-aramaya",
+        "prophetTheme": "Prophet Aramaya",
+        "storyClue": "He warned Jerusalem when corruption invited disaster and exile.",
+        "availableLetters": [
+          "A",
+          "C",
+          "E",
+          "E",
+          "E",
+          "I",
+          "I",
+          "I",
+          "L",
+          "N",
+          "N",
+          "N",
+          "R",
+          "R",
+          "R",
+          "R",
+          "T",
+          "T",
+          "U",
+          "U",
+          "W",
+          "X",
+          "Y"
+        ],
+        "targetWords": [
+          {
+            "word": "CITY",
+            "clue": "He warned Jerusalem when corruption invited disaster"
+          },
+          {
+            "word": "EXILE",
+            "clue": "The people faced ruin and exile"
+          },
+          {
+            "word": "RUIN",
+            "clue": "Disaster that followed persistent rejection"
+          },
+          {
+            "word": "WARN",
+            "clue": "He called king and people to sincere repentance"
+          },
+          {
+            "word": "RETURN",
+            "clue": "Allah’s promise of return remained for the repentant"
+          }
+        ],
+        "postLevelTakeaway": "Warning ignored becomes exile. Yet Allah’s promise of return remains for those who repent.",
+        "source": "Ibn Kathir, Stories of the Prophets"
+      },
+      {
+        "levelId": "bb-daniel",
+        "prophetTheme": "Prophet Daniel",
+        "storyClue": "In exile he held to prayer and was cast into a den of lions for his faith.",
+        "availableLetters": [
+          "A",
+          "A",
+          "A",
+          "D",
+          "D",
+          "E",
+          "E",
+          "E",
+          "F",
+          "H",
+          "I",
+          "I",
+          "I",
+          "L",
+          "L",
+          "N",
+          "N",
+          "N",
+          "O",
+          "P",
+          "R",
+          "R",
+          "S",
+          "T",
+          "Y"
+        ],
+        "targetWords": [
+          {
+            "word": "DANIEL",
+            "clue": "Among the righteous of Israel in exile"
+          },
+          {
+            "word": "LIONS",
+            "clue": "He was cast into a den of lions"
+          },
+          {
+            "word": "DEN",
+            "clue": "Where enemies plotted to destroy him"
+          },
+          {
+            "word": "PRAYER",
+            "clue": "He held to prayer despite the king’s decree"
+          },
+          {
+            "word": "FAITH",
+            "clue": "He refused honors that compromised his faith"
+          }
+        ],
+        "postLevelTakeaway": "Prayer in the den of lions is louder than a king’s decree. Faith that compromises nothing is saved by Allah.",
+        "source": "Ibn Kathir, Stories of the Prophets"
+      },
+      {
+        "levelId": "bb-uzair",
+        "prophetTheme": "Prophet Uzair",
+        "storyClue": "He passed a ruined town, was caused to die a hundred years, then raised as a sign (2:259).",
+        "availableLetters": [
+          "A",
+          "A",
+          "B",
+          "D",
+          "E",
+          "E",
+          "E",
+          "I",
+          "K",
+          "N",
+          "N",
+          "N",
+          "O",
+          "O",
+          "O",
+          "R",
+          "R",
+          "S",
+          "S",
+          "T",
+          "U",
+          "W",
+          "Y",
+          "Y",
+          "Z"
+        ],
+        "targetWords": [
+          {
+            "word": "UZAIR",
+            "clue": "Passed by a ruined town and wondered at its revival (2:259)"
+          },
+          {
+            "word": "DONKEY",
+            "clue": "Its bones were shown reassembled as a sign"
+          },
+          {
+            "word": "BONES",
+            "clue": "Of the donkey, brought back together"
+          },
+          {
+            "word": "TOWN",
+            "clue": "The ruined town he passed by"
+          },
+          {
+            "word": "YEARS",
+            "clue": "Allah caused him to die for a hundred years (2:259)"
+          }
+        ],
+        "postLevelTakeaway": "A hundred years are a blink to Allah. He shows signs so that hearts know resurrection is easy for Him (2:259).",
+        "source": "Quran 2:259"
+      },
+      {
+        "levelId": "bb-zakariyah",
+        "prophetTheme": "Prophet Zakariyah",
+        "storyClue": "Guardian of Maryam; in old age he asked for a pure offspring and was given Yahya.",
+        "availableLetters": [
+          "A",
+          "A",
+          "A",
+          "A",
+          "A",
+          "A",
+          "A",
+          "A",
+          "A",
+          "B",
+          "E",
+          "H",
+          "H",
+          "H",
+          "I",
+          "I",
+          "K",
+          "M",
+          "M",
+          "M",
+          "P",
+          "R",
+          "R",
+          "R",
+          "R",
+          "R",
+          "Y",
+          "Y",
+          "Y",
+          "Y",
+          "Y",
+          "Z"
+        ],
+        "targetWords": [
+          {
+            "word": "ZAKARIYAH",
+            "clue": "Guardian of Maryam in the mihrab (3:37)"
+          },
+          {
+            "word": "YAHYA",
+            "clue": "The son given as glad tidings (3:39)"
+          },
+          {
+            "word": "MARYAM",
+            "clue": "He saw her provisions and asked for offspring"
+          },
+          {
+            "word": "MIHRAB",
+            "clue": "The sanctuary where he received the glad tidings"
+          },
+          {
+            "word": "PRAYER",
+            "clue": "He called upon his Lord in secret (19:3)"
+          }
+        ],
+        "postLevelTakeaway": "He asked in secret, and glad tidings came in old age. Private du‘a can rewrite what looks finished.",
+        "source": "Quran 3:37–41, 19:2–11"
+      },
+      {
+        "levelId": "bb-yahya",
+        "prophetTheme": "Prophet Yahya",
+        "storyClue": "Given wisdom as a youth; he confirmed a Word from Allah and spoke truth to rulers.",
+        "availableLetters": [
+          "A",
+          "A",
+          "B",
+          "D",
+          "H",
+          "H",
+          "H",
+          "I",
+          "K",
+          "M",
+          "O",
+          "O",
+          "O",
+          "O",
+          "R",
+          "S",
+          "T",
+          "T",
+          "T",
+          "U",
+          "U",
+          "W",
+          "Y",
+          "Y",
+          "Y"
+        ],
+        "targetWords": [
+          {
+            "word": "YAHYA",
+            "clue": "Confirming a Word from Allah (3:39)"
+          },
+          {
+            "word": "WISDOM",
+            "clue": "Given wisdom even as a youth (19:12)"
+          },
+          {
+            "word": "YOUTH",
+            "clue": "Wisdom while still young"
+          },
+          {
+            "word": "TRUTH",
+            "clue": "Courage to speak truth to rulers"
+          },
+          {
+            "word": "BOOK",
+            "clue": "He was taught the Book with judgment"
+          }
+        ],
+        "postLevelTakeaway": "Wisdom in youth and courage before rulers. Confirming Allah’s Word may cost everything — and still be victory.",
+        "source": "Quran 3:39, 19:12–15"
       },
       {
         "levelId": "bb-isa",
@@ -446,11 +1679,133 @@
   "wordscapes": {
     "chapters": [
       {
-        "chapterId": "ch-nuh",
+        "chapterId": "ch-adam",
         "chapterNumber": 1,
+        "prophet": "Prophet Adam",
+        "title": "Clay and the Garden",
+        "summary": "Adam’s story is the pattern of our trials: whisper, forgetfulness, shame, repentance and guidance. Whoever follows Allah’s reminder finds no fear nor grief.",
+        "levels": [
+          {
+            "levelId": "ws-adam-1",
+            "prophetTheme": "Prophet Adam",
+            "storyClue": "Shaped from clay, taught the names of all things, and tested by a single tree in the Garden.",
+            "availableLetters": [
+              "A",
+              "A",
+              "D",
+              "E",
+              "G",
+              "L",
+              "M",
+              "N",
+              "S"
+            ],
+            "grid": {
+              "width": 6,
+              "height": 5
+            },
+            "targetWords": [
+              {
+                "word": "ANGELS",
+                "clue": "Commanded to prostrate to Adam as a mark of respect",
+                "x": 0,
+                "y": 3,
+                "direction": "across"
+              },
+              {
+                "word": "NAMES",
+                "clue": "Allah taught Adam the names of all things (2:31)",
+                "x": 3,
+                "y": 0,
+                "direction": "down"
+              },
+              {
+                "word": "ADAM",
+                "clue": "The first human and prophet",
+                "x": 0,
+                "y": 1,
+                "direction": "down"
+              },
+              {
+                "word": "LAND",
+                "clue": "Placed on earth as caretaker of the land",
+                "x": 1,
+                "y": 0,
+                "direction": "across"
+              }
+            ],
+            "bonusWords": [],
+            "postLevelTakeaway": "Iblis argued; Adam and Hawwa repented at once: 'Our Lord, we have wronged ourselves' (7:23). The door of repentance is never locked.",
+            "source": "Quran 2:30–37, 7:11–25"
+          }
+        ]
+      },
+      {
+        "chapterId": "ch-idris",
+        "chapterNumber": 2,
+        "prophet": "Prophet Idris",
+        "title": "Raised in Truth",
+        "summary": "Idris called people back to tawhid with truthfulness and patience. Allah raised him in rank for sincerity when the world was drifting from Adam’s religion.",
+        "levels": [
+          {
+            "levelId": "ws-idris-1",
+            "prophetTheme": "Prophet Idris",
+            "storyClue": "A truthful prophet who called people back to Adam’s religion when tawhid began to fade.",
+            "availableLetters": [
+              "A",
+              "D",
+              "E",
+              "I",
+              "I",
+              "R",
+              "S"
+            ],
+            "grid": {
+              "width": 6,
+              "height": 5
+            },
+            "targetWords": [
+              {
+                "word": "RAISED",
+                "clue": "Raised to a high station (19:57)",
+                "x": 0,
+                "y": 2,
+                "direction": "across"
+              },
+              {
+                "word": "IDRIS",
+                "clue": "A truthful prophet (19:56)",
+                "x": 0,
+                "y": 0,
+                "direction": "down"
+              },
+              {
+                "word": "READ",
+                "clue": "Wisdom and writing are linked with his legacy",
+                "x": 4,
+                "y": 1,
+                "direction": "down"
+              },
+              {
+                "word": "SIDE",
+                "clue": "He stood on the side of Adam’s religion",
+                "x": 2,
+                "y": 1,
+                "direction": "down"
+              }
+            ],
+            "bonusWords": [],
+            "postLevelTakeaway": "Idris was truthful and patient. Allah raises those who call to tawhid with sincerity, even when few listen.",
+            "source": "Quran 19:56–57; Ibn Kathir, Stories of the Prophets"
+          }
+        ]
+      },
+      {
+        "chapterId": "ch-nuh",
+        "chapterNumber": 3,
         "prophet": "Prophet Nuh",
         "title": "The Ark and the Flood",
-        "summary": "Nuh called his people night and day for 950 years. Few believed, yet he never stopped. When the ark sailed through waves like mountains, only faith kept anyone afloat. Patience in calling to Allah is measured by sincerity, not by numbers.",
+        "summary": "Nuh called for 950 years. Few believed, yet he never stopped. When the ark sailed, only faith kept anyone afloat.",
         "levels": [
           {
             "levelId": "ws-nuh-1",
@@ -508,11 +1863,135 @@
         ]
       },
       {
+        "chapterId": "ch-hud",
+        "chapterNumber": 4,
+        "prophet": "Prophet Hud",
+        "title": "Wind over ‘Ad",
+        "summary": "Hud warned ‘Ad that gardens and towers mean nothing without gratitude. A furious wind ended their arrogance.",
+        "levels": [
+          {
+            "levelId": "ws-hud-1",
+            "prophetTheme": "Prophet Hud",
+            "storyClue": "Sent to ‘Ad — tall builders proud of gardens and towers — to worship Allah alone.",
+            "availableLetters": [
+              "A",
+              "D",
+              "H",
+              "I",
+              "N",
+              "S",
+              "T",
+              "U",
+              "W"
+            ],
+            "grid": {
+              "width": 5,
+              "height": 6
+            },
+            "targetWords": [
+              {
+                "word": "STAND",
+                "clue": "‘Ad stood tall in pride — until the wind came",
+                "x": 0,
+                "y": 3,
+                "direction": "across"
+              },
+              {
+                "word": "SAND",
+                "clue": "What the storm left behind",
+                "x": 2,
+                "y": 2,
+                "direction": "down"
+              },
+              {
+                "word": "WIND",
+                "clue": "A furious wind destroyed the rejectors (69:6–7)",
+                "x": 4,
+                "y": 0,
+                "direction": "down"
+              },
+              {
+                "word": "HUD",
+                "clue": "Prophet sent to ‘Ad (7:65)",
+                "x": 0,
+                "y": 5,
+                "direction": "across"
+              }
+            ],
+            "bonusWords": [],
+            "postLevelTakeaway": "‘Ad’s strength and towers could not stop the wind of Allah’s punishment. Power without tawhid is a trap.",
+            "source": "Quran 7:65–72, 69:6–8"
+          }
+        ]
+      },
+      {
+        "chapterId": "ch-salih",
+        "chapterNumber": 5,
+        "prophet": "Prophet Salih",
+        "title": "The She-Camel",
+        "summary": "Salih brought a clear sign — the she-camel — and Thamud destroyed it. Signs do not help a heart that has already decided to rebel.",
+        "levels": [
+          {
+            "levelId": "ws-salih-1",
+            "prophetTheme": "Prophet Salih",
+            "storyClue": "Sent to Thamud, who carved homes in rock and were tested with the she-camel of Allah.",
+            "availableLetters": [
+              "A",
+              "C",
+              "D",
+              "E",
+              "H",
+              "L",
+              "M",
+              "T",
+              "U"
+            ],
+            "grid": {
+              "width": 6,
+              "height": 6
+            },
+            "targetWords": [
+              {
+                "word": "THAMUD",
+                "clue": "The people who carved homes in rock",
+                "x": 0,
+                "y": 2,
+                "direction": "across"
+              },
+              {
+                "word": "CAMEL",
+                "clue": "The she-camel of Allah (7:73)",
+                "x": 2,
+                "y": 1,
+                "direction": "down"
+              },
+              {
+                "word": "HAUL",
+                "clue": "They seized and hamstrung the she-camel",
+                "x": 4,
+                "y": 0,
+                "direction": "down"
+              },
+              {
+                "word": "MATH",
+                "clue": "They demanded a sign, then calculated how to kill it",
+                "x": 0,
+                "y": 0,
+                "direction": "down"
+              }
+            ],
+            "bonusWords": [],
+            "postLevelTakeaway": "They hamstrung the she-camel after asking for a sign. Demanding miracles while planning disobedience invites ruin.",
+            "source": "Quran 7:73–79, 11:61–68"
+          }
+        ]
+      },
+      {
         "chapterId": "ch-ibrahim",
-        "chapterNumber": 2,
+        "chapterNumber": 6,
         "prophet": "Prophet Ibrahim",
         "title": "The Friend of Allah",
-        "summary": "Ibrahim reasoned past the stars, the moon and the sun to their Creator, broke the idols, walked out of the fire unharmed, and was ready to give up what he loved most. Allah took him as a khalil, an intimate friend (4:125). Tawhid is a conviction you live, not just a word you say.",
+        "summary": "Ibrahim reasoned past the stars to their Creator, broke the idols, walked out of the fire, and was ready to give up what he loved most.",
         "levels": [
           {
             "levelId": "ws-ibrahim-1",
@@ -623,11 +2102,569 @@
         ]
       },
       {
+        "chapterId": "ch-ismail",
+        "chapterNumber": 7,
+        "prophet": "Prophet Isma‘il",
+        "title": "Valley of Zamzam",
+        "summary": "Isma‘il learned trust in a barren valley. Zamzam, the Ka‘bah and the legacy of sacrifice all grow from obedience in hardship.",
+        "levels": [
+          {
+            "levelId": "ws-ismail-1",
+            "prophetTheme": "Prophet Isma‘il",
+            "storyClue": "Left with Hajar in the barren valley of Makkah, where Zamzam sprang forth by Allah’s mercy.",
+            "availableLetters": [
+              "A",
+              "D",
+              "E",
+              "L",
+              "L",
+              "R",
+              "S",
+              "T",
+              "W"
+            ],
+            "grid": {
+              "width": 6,
+              "height": 6
+            },
+            "targetWords": [
+              {
+                "word": "DATES",
+                "clue": "Left with them in the small provision",
+                "x": 0,
+                "y": 3,
+                "direction": "across"
+              },
+              {
+                "word": "WATER",
+                "clue": "Provided for Hajar and Isma‘il",
+                "x": 2,
+                "y": 1,
+                "direction": "down"
+              },
+              {
+                "word": "LEAD",
+                "clue": "Hajar was led to the valley by Ibrahim’s obedience",
+                "x": 0,
+                "y": 0,
+                "direction": "down"
+              },
+              {
+                "word": "WELL",
+                "clue": "Zamzam’s water in the desert",
+                "x": 2,
+                "y": 1,
+                "direction": "across"
+              }
+            ],
+            "bonusWords": [],
+            "postLevelTakeaway": "Hajar ran between Safa and Marwah in trust. Allah provides for those who obey even in a barren valley.",
+            "source": "Quran 2:127–129, 14:37; Ibn Kathir"
+          }
+        ]
+      },
+      {
+        "chapterId": "ch-ishaq",
+        "chapterNumber": 8,
+        "prophet": "Prophet Ishaq",
+        "title": "Glad Tidings",
+        "summary": "Ishaq was a child of glad tidings. Through him the line of prophethood continued — a reminder that Allah’s gift arrives in His time.",
+        "levels": [
+          {
+            "levelId": "ws-ishaq-1",
+            "prophetTheme": "Prophet Ishaq",
+            "storyClue": "Glad tidings of a son came to Ibrahim and Sarah in old age — a prophet in the line of guidance.",
+            "availableLetters": [
+              "A",
+              "A",
+              "E",
+              "H",
+              "N",
+              "O",
+              "R",
+              "S",
+              "U"
+            ],
+            "grid": {
+              "width": 5,
+              "height": 5
+            },
+            "targetWords": [
+              {
+                "word": "HOUSE",
+                "clue": "Of Ibrahim, continued through Ishaq",
+                "x": 0,
+                "y": 4,
+                "direction": "across"
+              },
+              {
+                "word": "SARAH",
+                "clue": "His mother who received glad tidings",
+                "x": 0,
+                "y": 0,
+                "direction": "down"
+              },
+              {
+                "word": "SHARE",
+                "clue": "He shared in the blessing of Ibrahim’s line",
+                "x": 4,
+                "y": 0,
+                "direction": "down"
+              },
+              {
+                "word": "SON",
+                "clue": "The promised child in old age",
+                "x": 0,
+                "y": 0,
+                "direction": "across"
+              }
+            ],
+            "bonusWords": [],
+            "postLevelTakeaway": "Glad tidings came when hope seemed gone. Allah’s promise is not bound by what people call impossible.",
+            "source": "Quran 11:69–73, 37:112–113"
+          }
+        ]
+      },
+      {
+        "chapterId": "ch-yaqub",
+        "chapterNumber": 9,
+        "prophet": "Prophet Yaqub",
+        "title": "Hope of Israel",
+        "summary": "Yaqub wept for Yusuf yet never despaired of Allah. Hope in Allah is certainty under long grief.",
+        "levels": [
+          {
+            "levelId": "ws-yaqub-1",
+            "prophetTheme": "Prophet Yaqub",
+            "storyClue": "Also called Israel; he wept for Yusuf yet never lost hope in Allah’s relief.",
+            "availableLetters": [
+              "A",
+              "E",
+              "H",
+              "I",
+              "O",
+              "P",
+              "R",
+              "S",
+              "T"
+            ],
+            "grid": {
+              "width": 6,
+              "height": 5
+            },
+            "targetWords": [
+              {
+                "word": "SHIRT",
+                "clue": "Of Yusuf, that restored his sight (12:96)",
+                "x": 0,
+                "y": 0,
+                "direction": "across"
+              },
+              {
+                "word": "TEARS",
+                "clue": "Grief until his eyes grew white (12:84)",
+                "x": 4,
+                "y": 0,
+                "direction": "down"
+              },
+              {
+                "word": "HOPE",
+                "clue": "He never despaired of Allah’s relief (12:87)",
+                "x": 1,
+                "y": 0,
+                "direction": "down"
+              },
+              {
+                "word": "REST",
+                "clue": "Relief when Yusuf was found alive",
+                "x": 2,
+                "y": 4,
+                "direction": "across"
+              }
+            ],
+            "bonusWords": [],
+            "postLevelTakeaway": "'No one despairs of relief from Allah except the disbelieving people' (12:87). Long grief can still hold certainty.",
+            "source": "Quran 12:83–98"
+          }
+        ]
+      },
+      {
+        "chapterId": "ch-lut",
+        "chapterNumber": 10,
+        "prophet": "Prophet Lut",
+        "title": "The Overturned City",
+        "summary": "Lut stood for purity in a city that mocked it. Allah saved the believers and overturned the wrongdoers.",
+        "levels": [
+          {
+            "levelId": "ws-lut-1",
+            "prophetTheme": "Prophet Lut",
+            "storyClue": "He called Sodom to purity. Angels came as guests before the city was overturned.",
+            "availableLetters": [
+              "E",
+              "G",
+              "N",
+              "O",
+              "S",
+              "S",
+              "T",
+              "U"
+            ],
+            "grid": {
+              "width": 6,
+              "height": 4
+            },
+            "targetWords": [
+              {
+                "word": "GUESTS",
+                "clue": "The angels who came to his house",
+                "x": 0,
+                "y": 3,
+                "direction": "across"
+              },
+              {
+                "word": "NEST",
+                "clue": "The city that nested in open sin was overturned",
+                "x": 4,
+                "y": 0,
+                "direction": "down"
+              },
+              {
+                "word": "STONE",
+                "clue": "Shower that ruined the town (11:82)",
+                "x": 1,
+                "y": 0,
+                "direction": "across"
+              },
+              {
+                "word": "TONE",
+                "clue": "Their mocking tone toward Lut’s warning",
+                "x": 2,
+                "y": 0,
+                "direction": "down"
+              }
+            ],
+            "bonusWords": [],
+            "postLevelTakeaway": "Mocking purity and rejecting a prophet after clear warning invite destruction — yet Allah saves those who believe.",
+            "source": "Quran 11:77–83, 15:61–77"
+          }
+        ]
+      },
+      {
+        "chapterId": "ch-shuaib",
+        "chapterNumber": 11,
+        "prophet": "Prophet Shu‘aib",
+        "title": "Honest Scales",
+        "summary": "Shu‘aib tied worship to honest scales. Faith that cheats in trade is not faith that will stand.",
+        "levels": [
+          {
+            "levelId": "ws-shuaib-1",
+            "prophetTheme": "Prophet Shu‘aib",
+            "storyClue": "He warned Madyan: worship Allah, and give full measure and weight.",
+            "availableLetters": [
+              "A",
+              "D",
+              "E",
+              "F",
+              "H",
+              "I",
+              "P",
+              "R",
+              "T"
+            ],
+            "grid": {
+              "width": 5,
+              "height": 5
+            },
+            "targetWords": [
+              {
+                "word": "TRADE",
+                "clue": "Honest trade was his call to Madyan",
+                "x": 0,
+                "y": 2,
+                "direction": "across"
+              },
+              {
+                "word": "FAIR",
+                "clue": "Give full measure — be fair",
+                "x": 2,
+                "y": 1,
+                "direction": "down"
+              },
+              {
+                "word": "HEAT",
+                "clue": "The punishment of the day of shadow/heat (26:189)",
+                "x": 4,
+                "y": 1,
+                "direction": "down"
+              },
+              {
+                "word": "PATH",
+                "clue": "Do not block the path of Allah",
+                "x": 0,
+                "y": 0,
+                "direction": "down"
+              }
+            ],
+            "bonusWords": [],
+            "postLevelTakeaway": "Dishonest scales are not a small sin. Faith that does not reform trade and trust is incomplete.",
+            "source": "Quran 7:85–93, 11:84–95"
+          }
+        ]
+      },
+      {
+        "chapterId": "ch-yusuf",
+        "chapterNumber": 12,
+        "prophet": "Prophet Yusuf",
+        "title": "From Well to Throne",
+        "summary": "From well to throne, Yusuf kept chastity and forgiveness. The best of stories teaches that Allah’s plan unfolds for the upright.",
+        "levels": [
+          {
+            "levelId": "ws-yusuf-1",
+            "prophetTheme": "Prophet Yusuf",
+            "storyClue": "Eleven stars, the sun and the moon bowed to him in a dream, and his brothers grew jealous.",
+            "availableLetters": [
+              "A",
+              "D",
+              "E",
+              "M",
+              "R",
+              "S",
+              "S",
+              "T"
+            ],
+            "grid": {
+              "width": 6,
+              "height": 5
+            },
+            "targetWords": [
+              {
+                "word": "DREAM",
+                "clue": "Sun, moon and stars (12:4)",
+                "x": 1,
+                "y": 2,
+                "direction": "across"
+              },
+              {
+                "word": "STARS",
+                "clue": "Eleven stars in his dream",
+                "x": 4,
+                "y": 0,
+                "direction": "down"
+              },
+              {
+                "word": "TEARS",
+                "clue": "Of Yaqub in long grief",
+                "x": 0,
+                "y": 0,
+                "direction": "across"
+              },
+              {
+                "word": "REST",
+                "clue": "Relief after patience and forgiveness",
+                "x": 2,
+                "y": 4,
+                "direction": "across"
+              }
+            ],
+            "bonusWords": [],
+            "postLevelTakeaway": "Through the well, slavery and prison Yusuf kept patience and chastity. At the height of power he forgave (12:92).",
+            "source": "Quran, Surah Yusuf (12)"
+          }
+        ]
+      },
+      {
+        "chapterId": "ch-ayyub",
+        "chapterNumber": 13,
+        "prophet": "Prophet Ayyub",
+        "title": "Patience under Trial",
+        "summary": "Ayyub lost wealth, health and children, then gained them back with mercy. Patience is the worship of the tested.",
+        "levels": [
+          {
+            "levelId": "ws-ayyub-1",
+            "prophetTheme": "Prophet Ayyub",
+            "storyClue": "Blessed, then severely tested in health and wealth — he remained patient and called on Allah.",
+            "availableLetters": [
+              "A",
+              "E",
+              "H",
+              "I",
+              "L",
+              "R",
+              "T",
+              "W"
+            ],
+            "grid": {
+              "width": 6,
+              "height": 5
+            },
+            "targetWords": [
+              {
+                "word": "WEALTH",
+                "clue": "Restored after patience",
+                "x": 0,
+                "y": 1,
+                "direction": "across"
+              },
+              {
+                "word": "WATER",
+                "clue": "He was told to strike with his foot for cool water (38:42)",
+                "x": 2,
+                "y": 0,
+                "direction": "down"
+              },
+              {
+                "word": "TRIAL",
+                "clue": "That struck health, property and children",
+                "x": 1,
+                "y": 4,
+                "direction": "across"
+              },
+              {
+                "word": "HEAL",
+                "clue": "Allah restored his health",
+                "x": 5,
+                "y": 1,
+                "direction": "down"
+              }
+            ],
+            "bonusWords": [],
+            "postLevelTakeaway": "Harm touched him, yet he called on the Most Merciful. Patience is not silence of the heart; it is refusal to despair.",
+            "source": "Quran 21:83–84, 38:41–44"
+          }
+        ]
+      },
+      {
+        "chapterId": "ch-dhul-kifl",
+        "chapterNumber": 14,
+        "prophet": "Prophet Dhul-Kifl",
+        "title": "The Kept Pledge",
+        "summary": "Dhul-Kifl is remembered with the patient. A kept pledge of worship and justice is a light in any age.",
+        "levels": [
+          {
+            "levelId": "ws-dhul-kifl-1",
+            "prophetTheme": "Prophet Dhul-Kifl",
+            "storyClue": "Mentioned among the patient; reports say he pledged to fast, pray and judge fairly.",
+            "availableLetters": [
+              "A",
+              "F",
+              "I",
+              "J",
+              "R",
+              "S",
+              "T",
+              "T",
+              "U"
+            ],
+            "grid": {
+              "width": 6,
+              "height": 4
+            },
+            "targetWords": [
+              {
+                "word": "TRUST",
+                "clue": "He kept his pledge",
+                "x": 1,
+                "y": 3,
+                "direction": "across"
+              },
+              {
+                "word": "FAST",
+                "clue": "He pledged to fast by day",
+                "x": 1,
+                "y": 0,
+                "direction": "down"
+              },
+              {
+                "word": "FAIR",
+                "clue": "He pledged to judge fairly",
+                "x": 0,
+                "y": 1,
+                "direction": "across"
+              },
+              {
+                "word": "JUST",
+                "clue": "Counted among the righteous and just",
+                "x": 5,
+                "y": 0,
+                "direction": "down"
+              }
+            ],
+            "bonusWords": [],
+            "postLevelTakeaway": "Keeping a pledge of prayer, fasting and justice is itself a form of prophethood’s legacy of patience.",
+            "source": "Quran 21:85–86, 38:48"
+          }
+        ]
+      },
+      {
+        "chapterId": "ch-yunus",
+        "chapterNumber": 15,
+        "prophet": "Prophet Yunus",
+        "title": "Out of the Darkness",
+        "summary": "Yunus glorified Allah in the darkness of the whale. Sincere dhikr rescues believers in every age (21:88).",
+        "levels": [
+          {
+            "levelId": "ws-yunus-1",
+            "prophetTheme": "Prophet Yunus",
+            "storyClue": "Cast from a laden ship into the sea, swallowed by a whale, and returned to the shore by his Lord's mercy.",
+            "availableLetters": [
+              "A",
+              "E",
+              "H",
+              "I",
+              "O",
+              "P",
+              "R",
+              "S"
+            ],
+            "grid": {
+              "width": 6,
+              "height": 5
+            },
+            "targetWords": [
+              {
+                "word": "PRAISE",
+                "clue": "Had he not glorified Allah, he would have stayed in the belly (37:143)",
+                "x": 0,
+                "y": 3,
+                "direction": "across"
+              },
+              {
+                "word": "SHORE",
+                "clue": "He was thrown onto it, ill (37:145)",
+                "x": 1,
+                "y": 0,
+                "direction": "down"
+              },
+              {
+                "word": "SHIP",
+                "clue": "Fully laden, he fled to it (37:140)",
+                "x": 3,
+                "y": 1,
+                "direction": "down"
+              },
+              {
+                "word": "SEA",
+                "clue": "Where he was cast after the lots (37:141)",
+                "x": 5,
+                "y": 2,
+                "direction": "down"
+              }
+            ],
+            "bonusWords": [
+              "HIRA",
+              "EARS",
+              "ISA"
+            ],
+            "postLevelTakeaway": "His glorification of Allah is what saved him (37:143–144). Remember Allah in ease, and He remembers you in hardship.",
+            "source": "Quran 37:139–148, 21:87–88"
+          }
+        ]
+      },
+      {
         "chapterId": "ch-musa",
-        "chapterNumber": 3,
+        "chapterNumber": 16,
         "prophet": "Prophet Musa",
         "title": "The Staff and the Sea",
-        "summary": "Musa was rescued from the river as a baby, raised in Pharaoh's palace, and spoken to by Allah at the valley of Tuwa. Pharaoh had armies; Musa had a staff and certainty. Even after the sea split, his people turned to a golden calf. Gratitude has to be renewed every day.",
+        "summary": "Musa faced Pharaoh with a staff and certainty. Even after the sea split, gratitude had to be renewed every day.",
         "levels": [
           {
             "levelId": "ws-musa-1",
@@ -742,25 +2779,149 @@
         ]
       },
       {
-        "chapterId": "ch-yunus",
-        "chapterNumber": 4,
-        "prophet": "Prophet Yunus",
-        "title": "Out of the Darkness",
-        "summary": "Yunus left his people before Allah permitted him, and found himself in the darkness of the night, the sea and the whale. He did not despair; he glorified Allah and admitted his wrong. Allah saved him and his whole city believed. Sincere dhikr rescues believers in every age (21:88).",
+        "chapterId": "ch-harun",
+        "chapterNumber": 17,
+        "prophet": "Prophet Harun",
+        "title": "Brother and Helper",
+        "summary": "Harun’s eloquence supported Musa. The message is clearer when brothers in faith strengthen one another.",
         "levels": [
           {
-            "levelId": "ws-yunus-1",
-            "prophetTheme": "Prophet Yunus",
-            "storyClue": "Cast from a laden ship into the sea, swallowed by a whale, and returned to the shore by his Lord's mercy.",
+            "levelId": "ws-harun-1",
+            "prophetTheme": "Prophet Harun",
+            "storyClue": "Musa’s brother, gifted with speech, who helped carry the message to Pharaoh.",
+            "availableLetters": [
+              "A",
+              "H",
+              "N",
+              "R",
+              "S",
+              "T",
+              "T",
+              "U"
+            ],
+            "grid": {
+              "width": 6,
+              "height": 4
+            },
+            "targetWords": [
+              {
+                "word": "HARUN",
+                "clue": "Brother and helper of Musa",
+                "x": 1,
+                "y": 3,
+                "direction": "across"
+              },
+              {
+                "word": "RASH",
+                "clue": "His people acted rashly with the calf in Musa’s absence",
+                "x": 1,
+                "y": 0,
+                "direction": "down"
+              },
+              {
+                "word": "TRUST",
+                "clue": "Trusted with the message beside Musa",
+                "x": 0,
+                "y": 0,
+                "direction": "across"
+              },
+              {
+                "word": "STAR",
+                "clue": "A guiding helper in the mission to Pharaoh",
+                "x": 3,
+                "y": 0,
+                "direction": "down"
+              }
+            ],
+            "bonusWords": [],
+            "postLevelTakeaway": "A supporting prophet matters. Musa asked for Harun so the message would be clear — teamwork in da‘wah is sunnah.",
+            "source": "Quran 20:29–36, 20:90–94"
+          }
+        ]
+      },
+      {
+        "chapterId": "ch-hizqeel",
+        "chapterNumber": 18,
+        "prophet": "Prophet Hizqeel",
+        "title": "Life after Death",
+        "summary": "Reports of Hizqeel remind Israel — and us — that Allah gives life after death, so hearts should not stay hard.",
+        "levels": [
+          {
+            "levelId": "ws-hizqeel-1",
+            "prophetTheme": "Prophet Hizqeel",
+            "storyClue": "Among those who called Israel when hearts grew hard — reports of the dead raised as a sign.",
+            "availableLetters": [
+              "A",
+              "D",
+              "E",
+              "F",
+              "I",
+              "L",
+              "R",
+              "S",
+              "Y"
+            ],
+            "grid": {
+              "width": 5,
+              "height": 4
+            },
+            "targetWords": [
+              {
+                "word": "RAISE",
+                "clue": "Allah raised the dead as a sign",
+                "x": 0,
+                "y": 1,
+                "direction": "across"
+              },
+              {
+                "word": "FEAR",
+                "clue": "Of a people who fled death",
+                "x": 4,
+                "y": 0,
+                "direction": "down"
+              },
+              {
+                "word": "LIFE",
+                "clue": "Returned after death",
+                "x": 2,
+                "y": 0,
+                "direction": "down"
+              },
+              {
+                "word": "DRY",
+                "clue": "Bones that were dry, then raised",
+                "x": 0,
+                "y": 0,
+                "direction": "down"
+              }
+            ],
+            "bonusWords": [],
+            "postLevelTakeaway": "Allah gives life to the dead. Hardened hearts need reminders that power over life and death belongs only to Him.",
+            "source": "Ibn Kathir, Stories of the Prophets"
+          }
+        ]
+      },
+      {
+        "chapterId": "ch-ilyas",
+        "chapterNumber": 19,
+        "prophet": "Prophet Ilyas",
+        "title": "Against Ba‘l",
+        "summary": "Ilyas confronted Ba‘l when idolatry was popular. Tawhid sometimes means standing alone against a crowd.",
+        "levels": [
+          {
+            "levelId": "ws-ilyas-1",
+            "prophetTheme": "Prophet Ilyas",
+            "storyClue": "He called his people away from Ba‘l back to the worship of Allah alone.",
             "availableLetters": [
               "A",
               "E",
-              "H",
+              "F",
               "I",
-              "O",
-              "P",
+              "L",
+              "N",
               "R",
-              "S"
+              "S",
+              "Y"
             ],
             "grid": {
               "width": 6,
@@ -768,50 +2929,664 @@
             },
             "targetWords": [
               {
-                "word": "PRAISE",
-                "clue": "Had he not glorified Allah, he would have stayed in the belly (37:143)",
-                "x": 0,
+                "word": "FALSE",
+                "clue": "Ba‘l and the false gods he opposed",
+                "x": 1,
                 "y": 3,
                 "direction": "across"
               },
               {
-                "word": "SHORE",
-                "clue": "He was thrown onto it, ill (37:145)",
-                "x": 1,
+                "word": "ILYAS",
+                "clue": "Of the messengers (37:123)",
+                "x": 2,
                 "y": 0,
                 "direction": "down"
               },
               {
-                "word": "SHIP",
-                "clue": "Fully laden, he fled to it (37:140)",
+                "word": "FIRE",
+                "clue": "Associated with the proof against the idolaters",
+                "x": 5,
+                "y": 0,
+                "direction": "down"
+              },
+              {
+                "word": "RAIN",
+                "clue": "Withheld and restored in the contest with Ba‘l’s people",
+                "x": 0,
+                "y": 0,
+                "direction": "across"
+              }
+            ],
+            "bonusWords": [],
+            "postLevelTakeaway": "Ilyas stood against Ba‘l when a nation preferred an idol. Tawhid sometimes means confronting popular falsehood.",
+            "source": "Quran 37:123–132"
+          }
+        ]
+      },
+      {
+        "chapterId": "ch-shammil",
+        "chapterNumber": 20,
+        "prophet": "Prophet Shammil",
+        "title": "The Appointed King",
+        "summary": "Shammil taught that kingship is a trust. Few passed the river test, and those few saw Allah’s help.",
+        "levels": [
+          {
+            "levelId": "ws-shammil-1",
+            "prophetTheme": "Prophet Shammil",
+            "storyClue": "He guided Israel when they asked for a king; Talut was appointed by Allah’s leave.",
+            "availableLetters": [
+              "A",
+              "E",
+              "J",
+              "L",
+              "S",
+              "T",
+              "T",
+              "U"
+            ],
+            "grid": {
+              "width": 6,
+              "height": 5
+            },
+            "targetWords": [
+              {
+                "word": "JALUT",
+                "clue": "The enemy faced in the battle that followed Talut’s appointment",
+                "x": 1,
+                "y": 2,
+                "direction": "across"
+              },
+              {
+                "word": "TALUT",
+                "clue": "The king Allah appointed (2:247)",
+                "x": 3,
+                "y": 0,
+                "direction": "down"
+              },
+              {
+                "word": "LAST",
+                "clue": "Those who lasted past the river saw Allah’s help",
+                "x": 0,
+                "y": 0,
+                "direction": "across"
+              },
+              {
+                "word": "TEST",
+                "clue": "The river that tested obedience (2:249)",
+                "x": 0,
+                "y": 4,
+                "direction": "across"
+              }
+            ],
+            "bonusWords": [],
+            "postLevelTakeaway": "Leadership is by Allah’s choice, and victory follows discipline — few drank from the river, yet they prevailed.",
+            "source": "Quran 2:246–251"
+          }
+        ]
+      },
+      {
+        "chapterId": "ch-dawud",
+        "chapterNumber": 21,
+        "prophet": "Prophet Dawud",
+        "title": "Kingdom and Zabur",
+        "summary": "Dawud joined courage with zabur and remembrance. Power did not cancel his humility.",
+        "levels": [
+          {
+            "levelId": "ws-dawud-1",
+            "prophetTheme": "Prophet Dawud",
+            "storyClue": "He slew Jalut, received kingdom and zabur, and glorified Allah with the mountains and birds.",
+            "availableLetters": [
+              "A",
+              "G",
+              "I",
+              "K",
+              "M",
+              "N",
+              "O",
+              "R",
+              "R"
+            ],
+            "grid": {
+              "width": 6,
+              "height": 4
+            },
+            "targetWords": [
+              {
+                "word": "ARMOR",
+                "clue": "Iron was softened for his armor-making (34:10)",
+                "x": 0,
+                "y": 1,
+                "direction": "across"
+              },
+              {
+                "word": "IRON",
+                "clue": "Made soft for him by Allah",
+                "x": 4,
+                "y": 0,
+                "direction": "down"
+              },
+              {
+                "word": "KING",
+                "clue": "Kingdom and prophethood were given to him",
+                "x": 2,
+                "y": 3,
+                "direction": "across"
+              },
+              {
+                "word": "RAIN",
+                "clue": "Mountains and birds answered his praise",
+                "x": 0,
+                "y": 0,
+                "direction": "down"
+              }
+            ],
+            "bonusWords": [],
+            "postLevelTakeaway": "Strength joined to remembrance: iron was soft for him, yet he remained a devoted worshipper.",
+            "source": "Quran 2:251, 34:10–11, 38:17–26"
+          }
+        ]
+      },
+      {
+        "chapterId": "ch-sulaiman",
+        "chapterNumber": 22,
+        "prophet": "Prophet Sulaiman",
+        "title": "Wind, Jinn and Birds",
+        "summary": "Sulaiman’s kingdom served invitation to Allah. When Bilqis saw the truth, she submitted with him to the Lord of the worlds.",
+        "levels": [
+          {
+            "levelId": "ws-sulaiman-1",
+            "prophetTheme": "Prophet Sulaiman",
+            "storyClue": "He inherited a kingdom of wind, jinn and birds — and invited the Queen of Saba to Allah.",
+            "availableLetters": [
+              "A",
+              "B",
+              "D",
+              "I",
+              "N",
+              "R",
+              "S",
+              "T",
+              "W"
+            ],
+            "grid": {
+              "width": 6,
+              "height": 5
+            },
+            "targetWords": [
+              {
+                "word": "BIRDS",
+                "clue": "He understood their speech (27:16)",
+                "x": 0,
+                "y": 1,
+                "direction": "across"
+              },
+              {
+                "word": "DRAW",
+                "clue": "The hoopoe drew his attention to Saba",
                 "x": 3,
                 "y": 1,
                 "direction": "down"
               },
               {
-                "word": "SEA",
-                "clue": "Where he was cast after the lots (37:141)",
+                "word": "WIND",
+                "clue": "Subjected to him (21:81)",
+                "x": 1,
+                "y": 0,
+                "direction": "down"
+              },
+              {
+                "word": "ANT",
+                "clue": "Warned its colony as his army approached (27:18)",
+                "x": 3,
+                "y": 3,
+                "direction": "across"
+              }
+            ],
+            "bonusWords": [],
+            "postLevelTakeaway": "Power used to invite, not to tyrannize. Bilqis submitted when she recognized the sign (27:44).",
+            "source": "Quran 27:15–44, 34:12–14"
+          }
+        ]
+      },
+      {
+        "chapterId": "ch-shia",
+        "chapterNumber": 23,
+        "prophet": "Prophet Shi‘a",
+        "title": "Warning to Kings",
+        "summary": "Shi‘a warned kings who abandoned the Book. Revelation neglected becomes a nation’s humiliation.",
+        "levels": [
+          {
+            "levelId": "ws-shia-1",
+            "prophetTheme": "Prophet Shi‘a",
+            "storyClue": "He warned Israel’s kings when injustice and idolatry spread.",
+            "availableLetters": [
+              "A",
+              "C",
+              "I",
+              "L",
+              "L",
+              "N",
+              "R",
+              "S",
+              "W"
+            ],
+            "grid": {
+              "width": 5,
+              "height": 4
+            },
+            "targetWords": [
+              {
+                "word": "CALL",
+                "clue": "His call to return before humiliation",
+                "x": 1,
+                "y": 1,
+                "direction": "across"
+              },
+              {
+                "word": "WARN",
+                "clue": "Warning to kings and people",
+                "x": 2,
+                "y": 0,
+                "direction": "down"
+              },
+              {
+                "word": "LAW",
+                "clue": "Allah’s law he called them back to",
+                "x": 4,
+                "y": 1,
+                "direction": "down"
+              },
+              {
+                "word": "SIN",
+                "clue": "Injustice and idolatry he opposed",
+                "x": 0,
+                "y": 3,
+                "direction": "across"
+              }
+            ],
+            "bonusWords": [],
+            "postLevelTakeaway": "Neglecting revelation brings humiliation; returning to Allah’s law restores dignity.",
+            "source": "Ibn Kathir, Stories of the Prophets"
+          }
+        ]
+      },
+      {
+        "chapterId": "ch-aramaya",
+        "chapterNumber": 24,
+        "prophet": "Prophet Aramaya",
+        "title": "Tears over the City",
+        "summary": "Aramaya wept over a city racing toward exile. Warning is mercy — until it is ignored.",
+        "levels": [
+          {
+            "levelId": "ws-aramaya-1",
+            "prophetTheme": "Prophet Aramaya",
+            "storyClue": "He warned Jerusalem when corruption invited disaster and exile.",
+            "availableLetters": [
+              "A",
+              "I",
+              "L",
+              "L",
+              "N",
+              "R",
+              "U",
+              "W"
+            ],
+            "grid": {
+              "width": 6,
+              "height": 4
+            },
+            "targetWords": [
+              {
+                "word": "RUIN",
+                "clue": "That followed persistent corruption",
+                "x": 0,
+                "y": 3,
+                "direction": "across"
+              },
+              {
+                "word": "WARN",
+                "clue": "To Jerusalem’s king and people",
+                "x": 3,
+                "y": 0,
+                "direction": "down"
+              },
+              {
+                "word": "WALL",
+                "clue": "Of the city that faced ruin and exile",
+                "x": 2,
+                "y": 1,
+                "direction": "across"
+              },
+              {
+                "word": "LAW",
+                "clue": "Neglected until disaster came",
                 "x": 5,
-                "y": 2,
+                "y": 1,
                 "direction": "down"
               }
             ],
-            "bonusWords": [
-              "HIRA",
-              "EARS",
-              "ISA"
+            "bonusWords": [],
+            "postLevelTakeaway": "Warning ignored becomes exile. Yet Allah’s promise of return remains for those who repent.",
+            "source": "Ibn Kathir, Stories of the Prophets"
+          }
+        ]
+      },
+      {
+        "chapterId": "ch-daniel",
+        "chapterNumber": 25,
+        "prophet": "Prophet Daniel",
+        "title": "In the Lions’ Den",
+        "summary": "Daniel prayed when prayer was banned. Lions could not close a mouth that remembered Allah.",
+        "levels": [
+          {
+            "levelId": "ws-daniel-1",
+            "prophetTheme": "Prophet Daniel",
+            "storyClue": "In exile he held to prayer and was cast into a den of lions for his faith.",
+            "availableLetters": [
+              "A",
+              "D",
+              "E",
+              "I",
+              "L",
+              "N",
+              "O",
+              "S",
+              "V"
             ],
-            "postLevelTakeaway": "His glorification of Allah is what saved him (37:143–144). Remember Allah in ease, and He remembers you in hardship.",
-            "source": "Quran 37:139–148, 21:87–88"
+            "grid": {
+              "width": 6,
+              "height": 6
+            },
+            "targetWords": [
+              {
+                "word": "DANIEL",
+                "clue": "Righteous in exile under a pagan king",
+                "x": 0,
+                "y": 3,
+                "direction": "across"
+              },
+              {
+                "word": "LIONS",
+                "clue": "The den into which he was cast",
+                "x": 2,
+                "y": 0,
+                "direction": "down"
+              },
+              {
+                "word": "SAVE",
+                "clue": "Allah saved him for his prayer and faith",
+                "x": 4,
+                "y": 0,
+                "direction": "down"
+              },
+              {
+                "word": "DEN",
+                "clue": "Where Allah saved him",
+                "x": 0,
+                "y": 3,
+                "direction": "down"
+              }
+            ],
+            "bonusWords": [],
+            "postLevelTakeaway": "Prayer in the den of lions is louder than a king’s decree. Faith that compromises nothing is saved by Allah.",
+            "source": "Ibn Kathir, Stories of the Prophets"
+          }
+        ]
+      },
+      {
+        "chapterId": "ch-uzair",
+        "chapterNumber": 26,
+        "prophet": "Prophet Uzair",
+        "title": "A Hundred Years",
+        "summary": "Uzair saw a town raised after a century. Resurrection is easy for the One who created the first time.",
+        "levels": [
+          {
+            "levelId": "ws-uzair-1",
+            "prophetTheme": "Prophet Uzair",
+            "storyClue": "He passed a ruined town, was caused to die a hundred years, then raised as a sign (2:259).",
+            "availableLetters": [
+              "A",
+              "E",
+              "G",
+              "I",
+              "N",
+              "R",
+              "S",
+              "U",
+              "Y"
+            ],
+            "grid": {
+              "width": 5,
+              "height": 5
+            },
+            "targetWords": [
+              {
+                "word": "RAISE",
+                "clue": "Then Allah raised him",
+                "x": 0,
+                "y": 1,
+                "direction": "across"
+              },
+              {
+                "word": "YEARS",
+                "clue": "A hundred years he remained dead (2:259)",
+                "x": 4,
+                "y": 0,
+                "direction": "down"
+              },
+              {
+                "word": "RUIN",
+                "clue": "The ruined town he passed",
+                "x": 0,
+                "y": 1,
+                "direction": "down"
+              },
+              {
+                "word": "SIGN",
+                "clue": "Food unchanged while the donkey’s bones reassembled",
+                "x": 2,
+                "y": 0,
+                "direction": "down"
+              }
+            ],
+            "bonusWords": [],
+            "postLevelTakeaway": "A hundred years are a blink to Allah. He shows signs so that hearts know resurrection is easy for Him (2:259).",
+            "source": "Quran 2:259"
+          }
+        ]
+      },
+      {
+        "chapterId": "ch-zakariyah",
+        "chapterNumber": 27,
+        "prophet": "Prophet Zakariyah",
+        "title": "Glad Tidings of Yahya",
+        "summary": "Zakariyah’s secret prayer was answered with Yahya. Private du‘a can open what age has closed.",
+        "levels": [
+          {
+            "levelId": "ws-zakariyah-1",
+            "prophetTheme": "Prophet Zakariyah",
+            "storyClue": "Guardian of Maryam; in old age he asked for a pure offspring and was given Yahya.",
+            "availableLetters": [
+              "A",
+              "F",
+              "G",
+              "I",
+              "N",
+              "O",
+              "S",
+              "T",
+              "Y"
+            ],
+            "grid": {
+              "width": 5,
+              "height": 6
+            },
+            "targetWords": [
+              {
+                "word": "FAST",
+                "clue": "A sign involving not speaking to people",
+                "x": 0,
+                "y": 4,
+                "direction": "across"
+              },
+              {
+                "word": "STAY",
+                "clue": "Told to stay silent toward people for three days",
+                "x": 1,
+                "y": 2,
+                "direction": "down"
+              },
+              {
+                "word": "SIGN",
+                "clue": "He asked for a sign (3:41)",
+                "x": 1,
+                "y": 2,
+                "direction": "across"
+              },
+              {
+                "word": "SON",
+                "clue": "Glad tidings of Yahya",
+                "x": 4,
+                "y": 0,
+                "direction": "down"
+              }
+            ],
+            "bonusWords": [],
+            "postLevelTakeaway": "He asked in secret, and glad tidings came in old age. Private du‘a can rewrite what looks finished.",
+            "source": "Quran 3:37–41, 19:2–11"
+          }
+        ]
+      },
+      {
+        "chapterId": "ch-yahya",
+        "chapterNumber": 28,
+        "prophet": "Prophet Yahya",
+        "title": "Wisdom in Youth",
+        "summary": "Yahya confirmed Allah’s Word with wisdom and courage. Youth is no barrier to standing for truth.",
+        "levels": [
+          {
+            "levelId": "ws-yahya-1",
+            "prophetTheme": "Prophet Yahya",
+            "storyClue": "Given wisdom as a youth; he confirmed a Word from Allah and spoke truth to rulers.",
+            "availableLetters": [
+              "D",
+              "H",
+              "O",
+              "R",
+              "T",
+              "T",
+              "U",
+              "W",
+              "Y"
+            ],
+            "grid": {
+              "width": 6,
+              "height": 5
+            },
+            "targetWords": [
+              {
+                "word": "TRUTH",
+                "clue": "Courage to speak truth to rulers",
+                "x": 0,
+                "y": 3,
+                "direction": "across"
+              },
+              {
+                "word": "YOUTH",
+                "clue": "Wisdom given while still young (19:12)",
+                "x": 3,
+                "y": 0,
+                "direction": "down"
+              },
+              {
+                "word": "HURT",
+                "clue": "He was harmed for speaking truth",
+                "x": 0,
+                "y": 0,
+                "direction": "down"
+              },
+              {
+                "word": "WORD",
+                "clue": "He confirmed a Word from Allah (3:39)",
+                "x": 2,
+                "y": 1,
+                "direction": "across"
+              }
+            ],
+            "bonusWords": [],
+            "postLevelTakeaway": "Wisdom in youth and courage before rulers. Confirming Allah’s Word may cost everything — and still be victory.",
+            "source": "Quran 3:39, 19:12–15"
+          }
+        ]
+      },
+      {
+        "chapterId": "ch-isa",
+        "chapterNumber": 29,
+        "prophet": "Prophet Isa",
+        "title": "Servant of Allah",
+        "summary": "Isa’s miracles pointed to servanthood: he spoke in the cradle as the servant of Allah, not as a god.",
+        "levels": [
+          {
+            "levelId": "ws-isa-1",
+            "prophetTheme": "Prophet Isa",
+            "storyClue": "Born without a father to Maryam; he spoke from the cradle as the servant of Allah.",
+            "availableLetters": [
+              "A",
+              "A",
+              "C",
+              "L",
+              "M",
+              "M",
+              "P",
+              "R",
+              "Y"
+            ],
+            "grid": {
+              "width": 6,
+              "height": 5
+            },
+            "targetWords": [
+              {
+                "word": "MARYAM",
+                "clue": "His mother, chosen above the women of the worlds",
+                "x": 0,
+                "y": 2,
+                "direction": "across"
+              },
+              {
+                "word": "CLAY",
+                "clue": "Birds of clay by Allah’s permission (3:49)",
+                "x": 1,
+                "y": 0,
+                "direction": "down"
+              },
+              {
+                "word": "PALM",
+                "clue": "She shook its trunk for dates (19:25)",
+                "x": 4,
+                "y": 1,
+                "direction": "down"
+              },
+              {
+                "word": "LAMP",
+                "clue": "A light and a sign to the worlds",
+                "x": 2,
+                "y": 4,
+                "direction": "across"
+              }
+            ],
+            "bonusWords": [],
+            "postLevelTakeaway": "His first words: 'Indeed, I am the servant of Allah' (19:30). Even miracles point back to worshipping Allah alone.",
+            "source": "Quran 19:16–34, 3:42–49, 5:110–115"
           }
         ]
       },
       {
         "chapterId": "ch-muhammad",
-        "chapterNumber": 5,
+        "chapterNumber": 30,
         "prophet": "Prophet Muhammad ﷺ",
         "title": "The Final Message",
-        "summary": "From the quiet of Hira to the Hijrah to Madinah, the Prophet ﷺ carried the final revelation with truthfulness, mercy and patience. The Quran he brought confirms every prophet before him. To follow him is to follow the path all of them walked.",
+        "summary": "From Hira to Madinah the final Prophet ﷺ carried revelation with mercy. To follow him is to follow the path of all the prophets.",
         "levels": [
           {
             "levelId": "ws-muhammad-1",

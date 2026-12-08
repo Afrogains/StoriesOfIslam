@@ -32,4 +32,4 @@ export const appConfig = {
 } as const;
 
 /** Shown in Library so testers can confirm which build is installed. */
-export const APP_BUILD_LABEL = 'v1.4.3 · build 21';
+export const APP_BUILD_LABEL = 'v1.4.4 · build 22';
