@@ -79,7 +79,7 @@ export default function BottomStickyCard({
               {name.meaning}
             </BodyStrong>
           </View>
-          <ArabicInline color="#FDE68A" style={styles.arabic} numberOfLines={1}>
+          <ArabicInline color="#FDE68A" style={styles.arabic} numberOfLines={2}>
             {name.arabic}
           </ArabicInline>
         </Row>
@@ -258,7 +258,7 @@ const styles = StyleSheet.create({
   },
   copy: { flex: 1, minWidth: 0 },
   meaning: { marginTop: 2, fontSize: 14, lineHeight: 20 },
-  arabic: { fontSize: 22, lineHeight: 32, flexShrink: 0, maxWidth: 120 },
+  arabic: { fontSize: 20, lineHeight: 30, flexShrink: 0, maxWidth: 165 },
   actions: { marginTop: 0 },
   iconCta: {
     width: 36,

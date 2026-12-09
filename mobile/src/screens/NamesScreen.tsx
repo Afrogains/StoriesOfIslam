@@ -185,14 +185,14 @@ export default function NamesScreen() {
               <ArabicInline
                 color={colors.gold}
                 style={styles.tileArabic}
-                numberOfLines={1}
+                numberOfLines={2}
               >
                 {item.arabic}
               </ArabicInline>
-              <BodyStrong numberOfLines={1} style={styles.tileName}>
+              <BodyStrong numberOfLines={2} style={styles.tileName}>
                 {item.transliteration}
               </BodyStrong>
-              <Small color={colors.inkMuted} numberOfLines={1} style={styles.tileMeaning}>
+              <Small color={colors.inkMuted} numberOfLines={2} style={styles.tileMeaning}>
                 {item.meaning}
               </Small>
             </Pressable>

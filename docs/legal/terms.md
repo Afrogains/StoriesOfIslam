@@ -7,6 +7,15 @@ personal religious, legal, medical, or professional advice. Translations and
 authenticity labels summarize the documented editorial review; readers should
 consult the cited source and qualified scholars when guidance is required.
 
+## Disclaimer & Attribution
+
+Stories of Islam does not claim ownership over the Islamic texts, teachings,
+lecture recordings, or educational datasets presented in this application. All
+relevant educational content and source material are attributed to and
+referenced from **Qalam Institute** (including Shaykh Mikaeel Smith’s series
+*The Names* via Muslim Central) alongside other authentic, relevant scholarly
+sources including Imam Ibn Kathir and Imam an-Nawawi.
+
 Users may access published content for personal, non-commercial learning.
 Artwork, recordings, application code, and editorial adaptations remain
 subject to their stated licenses. Users may not scrape the service, bypass

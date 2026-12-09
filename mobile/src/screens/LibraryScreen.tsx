@@ -1,8 +1,9 @@
-import { BookmarkX, Highlighter, LogIn, LogOut, Quote, Share2, Trash2 } from 'lucide-react-native';
+import { AlertTriangle, BookmarkX, Highlighter, LogIn, LogOut, Quote, Share2, Trash2 } from 'lucide-react-native';
 import { useMemo, useState } from 'react';
 import { Alert, Platform, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { useAuth } from '../auth/AuthProvider';
 import { useAuthSheet } from '../components/AuthSheet';
+import DisclaimerModal from '../components/DisclaimerModal';
 import ScreenHeader from '../components/ScreenHeader';
 import StoryCard, { sectionIcons } from '../components/StoryCard';
 import StorySessionModal, { type StorySessionMode } from '../components/StorySessionModal';
@@ -42,6 +43,7 @@ export default function LibraryScreen() {
   const [sectionFilter, setSectionFilter] = useState<SectionSlug | 'all'>('all');
   const [activeStory, setActiveStory] = useState<StoryItem | null>(null);
   const [sessionMode, setSessionMode] = useState<StorySessionMode>(null);
+  const [disclaimerOpen, setDisclaimerOpen] = useState(false);
 
   const catalogSaved = useMemo(
     () => savedStories.filter((story) => story.sectionSlug in sectionsMeta),
@@ -326,10 +328,34 @@ export default function LibraryScreen() {
           </>
         )}
 
+        <Pressable
+          onPress={() => setDisclaimerOpen(true)}
+          accessibilityRole="button"
+          accessibilityLabel="Read disclaimer and source attribution"
+          style={({ pressed }) => [
+            styles.disclaimerBtn,
+            {
+              backgroundColor: colors.card,
+              borderColor: colors.border,
+              opacity: pressed ? 0.88 : 1,
+            },
+          ]}
+        >
+          <AlertTriangle size={15} color={colors.gold} />
+          <View style={styles.disclaimerCopy}>
+            <BodyStrong style={styles.disclaimerTitle}>Disclaimer &amp; Sources</BodyStrong>
+            <Caption color={colors.inkMuted}>
+              No ownership claimed · References Qalam Institute &amp; scholarly sources
+            </Caption>
+          </View>
+        </Pressable>
+
         <Caption color={colors.inkSubtle} style={styles.buildLabel}>
           Stories of Islam {APP_BUILD_LABEL}
         </Caption>
       </ScrollView>
+
+      <DisclaimerModal visible={disclaimerOpen} onClose={() => setDisclaimerOpen(false)} />
 
       <StorySessionModal
         story={activeStory}
@@ -383,5 +409,17 @@ const styles = StyleSheet.create({
     paddingVertical: 8,
   },
   pressed: { opacity: 0.88 },
-  buildLabel: { marginTop: 24, textAlign: 'center' },
+  disclaimerBtn: {
+    marginTop: 22,
+    borderWidth: 1,
+    borderRadius: radius.xl,
+    paddingHorizontal: 14,
+    paddingVertical: 12,
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 10,
+  },
+  disclaimerCopy: { flex: 1, minWidth: 0, gap: 2 },
+  disclaimerTitle: { fontSize: 13.5, lineHeight: 18 },
+  buildLabel: { marginTop: 14, textAlign: 'center' },
 });
