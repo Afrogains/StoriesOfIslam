@@ -9,8 +9,10 @@ import {
   isStuck,
   reachableBubbles,
   remainingWords,
+  removeStagedAt,
   shuffleBoard,
   stagedWord,
+  submitStaged,
   tapBubble,
   type BubbleState,
 } from '../../mobile/src/games/bubbles/bubbleEngine';
@@ -240,6 +242,39 @@ describe('Word Bubbles engine', () => {
     const blocked = applyHint(state);
     expect(blocked.lastEvent?.type).toBe('noHint');
     expect(blocked.hintsUsed).toBe(ECONOMY.maxHintsPerLevel);
+  });
+
+  it('registers words when removing a stray staged letter and reports non-target submissions', () => {
+    const state = createBubbleState(bubbleLevels[0], 'submit-test');
+    const target = remainingWords(state).find((candidate) => spell(state, candidate));
+    expect(target).toBeTruthy();
+
+    // Find a reachable stray bubble not needed by target, prepend it, then spell target.
+    const usedIds: string[] = [];
+    const reachable = reachableBubbles(state.columns);
+    for (const letter of target!) {
+      const match = reachable.find((b) => b.letter === letter && !usedIds.includes(b.id));
+      expect(match).toBeTruthy();
+      usedIds.push(match!.id);
+    }
+    const stray = reachable.find((b) => !usedIds.includes(b.id));
+    if (stray) {
+      let staged = tapBubble(state, stray.id);
+      for (const id of usedIds) staged = tapBubble(staged, id);
+      // Removing the stray leading tile immediately registers the valid target word.
+      const popped = removeStagedAt(staged, 0);
+      expect(popped.found).toContain(target);
+      expect(popped.selection).toEqual([]);
+    }
+
+    // Submitting a non-target staged sequence clears selection and emits a reject event.
+    const [b1, b2] = reachable;
+    const partial = tapBubble(tapBubble(state, b1.id), b2.id);
+    if (partial.selection.length === 2) {
+      const checked = submitStaged(partial);
+      expect(checked.selection).toEqual([]);
+      expect(checked.lastEvent?.type).toBe('reject');
+    }
   });
 });
 

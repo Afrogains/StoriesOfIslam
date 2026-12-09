@@ -13,6 +13,7 @@ export type Columns = Bubble[][];
 
 export type BubbleEvent =
   | { type: 'pop'; word: string; points: number; relayered: boolean }
+  | { type: 'reject'; word: string; reason: 'notTarget' | 'alreadyFound' | 'anagram' }
   | { type: 'hint'; word: string; revealedCount: number }
   | { type: 'noHint' }
   | { type: 'shuffle' }
@@ -111,7 +112,7 @@ export function reachableBubbles(columns: Columns): Bubble[] {
 }
 
 export function stagedWord(state: BubbleState): string {
-  return state.selection.map((id) => findBubble(state.columns, id)?.bubble.letter ?? '').join('');
+  return normalizeWord(state.selection.map((id) => findBubble(state.columns, id)?.bubble.letter ?? '').join(''));
 }
 
 export function remainingWords(state: BubbleState): string[] {
@@ -161,13 +162,57 @@ function pop(state: BubbleState, word: string): BubbleState {
 export function tapBubble(state: BubbleState, id: string): BubbleState {
   if (isComplete(state)) return state;
   const last = state.selection[state.selection.length - 1];
-  if (last === id) return { ...state, selection: state.selection.slice(0, -1) };
+  if (last === id) {
+    const trimmed = { ...state, selection: state.selection.slice(0, -1) };
+    const trimmedWord = stagedWord(trimmed);
+    if (trimmedWord && remainingWords(trimmed).includes(trimmedWord)) return pop(trimmed, trimmedWord);
+    return trimmed;
+  }
   if (state.selection.includes(id) || !isReachable(state.columns, id)) return state;
 
   const next = { ...state, selection: [...state.selection, id] };
   const word = stagedWord(next);
   if (remainingWords(next).includes(word)) return pop(next, word);
   return next;
+}
+
+export function removeStagedAt(state: BubbleState, index: number): BubbleState {
+  if (index < 0 || index >= state.selection.length) return state;
+  const next = {
+    ...state,
+    selection: state.selection.filter((_, idx) => idx !== index),
+  };
+  const word = stagedWord(next);
+  if (word && remainingWords(next).includes(word)) return pop(next, word);
+  return next;
+}
+
+function sortedLetters(word: string): string {
+  return [...normalizeWord(word)].sort().join('');
+}
+
+/**
+ * Explicitly checks the staged word: pops it immediately if it matches an unfound target,
+ * otherwise clears the staging bar and reports why it did not register.
+ */
+export function submitStaged(state: BubbleState): BubbleState {
+  if (isComplete(state) || state.selection.length === 0) return state;
+  const word = stagedWord(state);
+  if (!word) return clearSelection(state);
+
+  const remaining = remainingWords(state);
+  if (remaining.includes(word)) return pop(state, word);
+
+  if (state.found.includes(word)) {
+    return withEvent({ ...state, selection: [] }, { type: 'reject', word, reason: 'alreadyFound' });
+  }
+
+  const signature = sortedLetters(word);
+  const isAnagram = remaining.some((target) => target.length === word.length && sortedLetters(target) === signature);
+  return withEvent(
+    { ...state, selection: [] },
+    { type: 'reject', word, reason: isAnagram ? 'anagram' : 'notTarget' },
+  );
 }
 
 export function clearSelection(state: BubbleState): BubbleState {

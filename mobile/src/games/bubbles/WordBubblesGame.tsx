@@ -1,7 +1,7 @@
-import { ArrowRight, BookOpen, Lightbulb, RotateCcw, Shuffle, Sparkles, X } from 'lucide-react-native';
+import { ArrowRight, BookOpen, Check, Lightbulb, RotateCcw, Shuffle, Sparkles, X } from 'lucide-react-native';
 import { useEffect, useMemo, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, View, useWindowDimensions, type StyleProp, type ViewStyle } from 'react-native';
-import Animated, { FadeIn, LinearTransition, ZoomIn, ZoomOut } from 'react-native-reanimated';
+import Animated, { FadeIn, LinearTransition, ZoomIn } from 'react-native-reanimated';
 import { Body, BodyStrong, Caption, GradientButton, OutlineButton, Overline, Row, Small, Title, useTheme } from '../../components/ui';
 import { alpha, brandGradients, radius } from '../../theme/tokens';
 import { GameCard, GameHeader, LevelStrip } from '../shared/GameChrome';
@@ -35,13 +35,17 @@ function BubbleButton({
   const fill = selected ? colors.gold : reachable ? (isDark ? colors.cardAlt : '#FFFFFF') : alpha(colors.emerald, isDark ? 0.18 : 0.08);
   const border = hinted ? colors.gold : selected ? colors.goldDark : reachable ? alpha(colors.emerald, 0.55) : 'transparent';
   return (
-    <Animated.View layout={LinearTransition.springify().damping(16)} entering={ZoomIn.springify()} exiting={ZoomOut.duration(220)}>
+    <Animated.View
+      pointerEvents="box-none"
+      layout={LinearTransition.springify().damping(18)}
+      entering={ZoomIn.duration(180)}
+    >
       <Pressable
         onPress={() => onPress(bubble.id)}
         disabled={!reachable}
         accessibilityRole="button"
         accessibilityLabel={`${bubble.letter}${reachable ? '' : ', out of reach'}${selected ? ', selected' : ''}`}
-        style={[
+        style={({ pressed }) => [
           styles.bubble,
           {
             width: size,
@@ -50,7 +54,7 @@ function BubbleButton({
             backgroundColor: fill,
             borderColor: border,
             borderWidth: hinted ? 3 : 1.5,
-            opacity: reachable ? 1 : 0.55,
+            opacity: reachable ? (pressed ? 0.82 : 1) : 0.55,
           },
         ]}
       >
@@ -136,18 +140,51 @@ export default function WordBubblesGame({ onExit, contentStyle }: { onExit: () =
 
   const longest = Math.max(0, ...game.remaining.map((word) => word.length));
   const [rejected, setRejected] = useState(false);
+  const [statusNote, setStatusNote] = useState<{ tone: 'success' | 'error'; text: string } | null>(null);
+
   useEffect(() => {
-    if (!game.staged || game.staged.length < longest) return;
-    setRejected(true);
-    feedback.error();
-    const timer = setTimeout(() => {
+    setStatusNote(null);
+    setRejected(false);
+  }, [state.levelId]);
+
+  useEffect(() => {
+    const event = state.lastEvent;
+    if (!event) return;
+    if (event.type === 'pop') {
       setRejected(false);
-      game.clear();
-    }, 450);
+      setStatusNote({
+        tone: 'success',
+        text: event.relayered
+          ? `“${event.word}” registered (+${event.points}) · board settled for the next word`
+          : `“${event.word}” registered · +${event.points} pts`,
+      });
+    } else if (event.type === 'reject') {
+      setRejected(true);
+      const text =
+        event.reason === 'alreadyFound'
+          ? `“${event.word}” was already found.`
+          : event.reason === 'anagram'
+            ? `Close! Rearrange the letters of “${event.word}” to match a hidden word.`
+            : `“${event.word}” isn’t one of this story’s hidden words — check the letter slots above.`;
+      setStatusNote({ tone: 'error', text });
+      const timer = setTimeout(() => setRejected(false), 450);
+      return () => clearTimeout(timer);
+    }
+  }, [state.eventId, state.lastEvent]);
+
+  useEffect(() => {
+    if (!game.staged || longest === 0 || game.staged.length < longest) {
+      if (game.staged) setRejected(false);
+      return;
+    }
+    setRejected(true);
+    const timer = setTimeout(() => {
+      game.submit();
+    }, 360);
     return () => clearTimeout(timer);
     // Only re-evaluate when the staged letters change.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [game.staged]);
+  }, [game.staged, longest]);
 
   const chips = bubbleLevels.map((candidate) => ({
     id: candidate.levelId,
@@ -239,7 +276,7 @@ export default function WordBubblesGame({ onExit, contentStyle }: { onExit: () =
             <Row gap={GAP} align="flex-end" justify="center" style={styles.columns}>
               {state.columns.map((column, columnIndex) => (
                 <View key={columnIndex} style={[styles.column, { width: size, gap: GAP }]}>
-                  {column.map((bubble) => (
+                  {[...column].reverse().map((bubble) => (
                     <BubbleButton
                       key={bubble.id}
                       bubble={bubble}
@@ -254,7 +291,7 @@ export default function WordBubblesGame({ onExit, contentStyle }: { onExit: () =
               ))}
             </Row>
           </View>
-          <Caption style={styles.center}>Tap glowing bubbles in the gold band. Popped words let the rest fall into reach.</Caption>
+          <Caption style={styles.center}>Tap glowing bubbles in the gold band. Target words pop automatically, or tap Check.</Caption>
 
           <Row
             gap={8}
@@ -270,14 +307,36 @@ export default function WordBubblesGame({ onExit, contentStyle }: { onExit: () =
             <View style={styles.stagedLetters}>
               {game.staged ? (
                 [...game.staged].map((letter, index) => (
-                  <Animated.View key={`${index}-${letter}`} entering={ZoomIn.duration(140)} style={[styles.tile, { backgroundColor: rejected ? '#DC2626' : colors.gold }]}>
+                  <Pressable
+                    key={`${state.selection[index] ?? index}-${letter}`}
+                    onPress={() => game.removeAt(index)}
+                    accessibilityRole="button"
+                    accessibilityLabel={`Remove letter ${letter}`}
+                    style={[styles.tile, { backgroundColor: rejected ? '#DC2626' : colors.gold }]}
+                  >
                     <BodyStrong color="#FFFFFF">{letter}</BodyStrong>
-                  </Animated.View>
+                  </Pressable>
                 ))
               ) : (
                 <Small color={colors.inkSubtle}>Spell a word from the story</Small>
               )}
             </View>
+            <Pressable
+              onPress={game.submit}
+              disabled={game.staged.length < 2}
+              accessibilityRole="button"
+              accessibilityLabel="Check spelled word"
+              hitSlop={6}
+              style={[
+                styles.submitBtn,
+                {
+                  opacity: game.staged.length >= 2 ? 1 : 0.35,
+                  backgroundColor: colors.emerald,
+                },
+              ]}
+            >
+              <Check size={16} color="#FFFFFF" />
+            </Pressable>
             <Pressable
               onPress={game.clear}
               disabled={!game.staged}
@@ -290,9 +349,12 @@ export default function WordBubblesGame({ onExit, contentStyle }: { onExit: () =
             </Pressable>
           </Row>
 
-          {state.lastEvent?.type === 'pop' && state.lastEvent.relayered ? (
-            <Small color={colors.emerald} style={styles.center}>
-              The bubbles settled into a new order so another story word is in reach.
+          {statusNote ? (
+            <Small
+              color={statusNote.tone === 'success' ? colors.emerald : '#DC2626'}
+              style={styles.center}
+            >
+              {statusNote.text}
             </Small>
           ) : null}
           {game.stuck ? (
@@ -332,11 +394,12 @@ const styles = StyleSheet.create({
   board: { borderRadius: radius.lg, borderWidth: 1, justifyContent: 'flex-end', overflow: 'hidden', paddingBottom: 6 },
   reachBand: { position: 'absolute', left: 0, right: 0, bottom: 0, borderTopWidth: 1, borderStyle: 'dashed' },
   columns: { paddingHorizontal: 6 },
-  column: { flexDirection: 'column-reverse', alignItems: 'center' },
+  column: { flexDirection: 'column', justifyContent: 'flex-end', alignItems: 'center' },
   bubble: { alignItems: 'center', justifyContent: 'center' },
   staging: { borderWidth: 1.5, borderRadius: radius.lg, paddingHorizontal: 12, paddingVertical: 10, minHeight: 56 },
   stagedLetters: { flex: 1, flexDirection: 'row', flexWrap: 'wrap', gap: 6, alignItems: 'center' },
   tile: { width: 30, height: 34, borderRadius: 8, alignItems: 'center', justifyContent: 'center' },
+  submitBtn: { width: 34, height: 34, borderRadius: 17, alignItems: 'center', justifyContent: 'center' },
   clear: { width: 32, height: 32, borderRadius: 16, alignItems: 'center', justifyContent: 'center' },
   actions: { marginTop: 6 },
 });
