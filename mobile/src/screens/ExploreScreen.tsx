@@ -16,8 +16,9 @@ import {
   X,
 } from 'lucide-react-native';
 import { LinearGradient } from 'expo-linear-gradient';
+import type { BottomTabNavigationProp } from '@react-navigation/bottom-tabs';
 import { useFocusEffect, useNavigation } from '@react-navigation/native';
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import DisclaimerModal from '../components/DisclaimerModal';
 import HadithCollectionModal from '../components/HadithCollectionModal';
@@ -62,6 +63,7 @@ import { useLastActiveStory } from '../hooks/useLastActiveStory';
 import { useMobileLayout } from '../hooks/useMobileLayout';
 import { useReadingBookmark } from '../hooks/useReadingBookmark';
 import { takeExploreIntent } from '../navigation/exploreIntent';
+import type { RootTabParamList } from '../navigation/types';
 import {
   BODY_FONT_FAMILY,
   DISPLAY_FONT_FAMILY,
@@ -76,9 +78,7 @@ import { theProphets } from '../data/theProphets';
 import type { SahabahFigure } from '../data/theSahabah';
 import { theSahabah } from '../data/theSahabah';
 
-type ExploreTabs = {
-  navigate: (screen: 'Home' | 'Explore' | 'Names' | 'Play' | 'Library') => void;
-};
+type ExploreTabs = BottomTabNavigationProp<RootTabParamList, 'Explore'>;
 
 type GradeFilter = 'all' | AuthenticityGrade;
 type SortKey = 'default' | 'duration' | 'title';
@@ -219,6 +219,7 @@ export default function ExploreScreen() {
   const { colors, isDark } = useTheme();
   const { padX, pillEndPad, screenContent } = useMobileLayout();
   const navigation = useNavigation<ExploreTabs>();
+  const scrollRef = useRef<ScrollView>(null);
   const { stories } = useCatalog();
   const { lastActive, refresh: refreshLastActive, markActive } = useLastActiveStory();
 
@@ -266,6 +267,23 @@ export default function ExploreScreen() {
       if (typeof intent.query === 'string') setQuery(intent.query);
     }, [refreshLastActive]),
   );
+
+  useEffect(() => {
+    return navigation.addListener('tabPress', () => {
+      setQuery('');
+      setMediaFilter('all');
+      setGradeFilter('all');
+      setSortBy('default');
+      setSelectedSection('all');
+      setActiveTopicId(null);
+      setFiltersOpen(false);
+      setActiveStory(null);
+      setSessionMode(null);
+      setHadithModalOpen(false);
+      setDisclaimerOpen(false);
+      scrollRef.current?.scrollTo({ y: 0, animated: true });
+    });
+  }, [navigation]);
 
   const emeraldGradient = brandGradients.emerald[isDark ? 'dark' : 'light'];
   const activeFilterCount =
@@ -446,6 +464,7 @@ export default function ExploreScreen() {
   return (
     <View style={[styles.screen, { backgroundColor: colors.paper }]}>
       <ScrollView
+        ref={scrollRef}
         style={styles.scroll}
         contentContainerStyle={[styles.content, screenContent]}
         keyboardShouldPersistTaps="handled"
@@ -601,6 +620,11 @@ export default function ExploreScreen() {
                 icon={sectionIcons[slug]}
                 selected={selectedSection === slug && !activeTopic}
                 onPress={() => {
+                  if (selectedSection === slug && !activeTopic) {
+                    setSelectedSection('all');
+                    scrollRef.current?.scrollTo({ y: 0, animated: true });
+                    return;
+                  }
                   setActiveTopicId(null);
                   setSelectedSection(slug);
                 }}

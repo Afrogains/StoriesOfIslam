@@ -13,8 +13,11 @@ import {
   UserPlus,
   WifiOff,
 } from 'lucide-react-native';
+import type { BottomTabNavigationProp } from '@react-navigation/bottom-tabs';
+import { useNavigation } from '@react-navigation/native';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import type { RootTabParamList } from '../navigation/types';
 import { useAuth } from '../auth/AuthProvider';
 import { useAuthSheet } from '../components/AuthSheet';
 import { QuestionView } from '../components/ChapterQuiz';
@@ -78,6 +81,7 @@ export default function GameScreen() {
   const { stories } = useCatalog();
   const { summary } = useQuizResults();
   const { stats, leaderboard, loadLeaderboard, recordRound } = useGameStats();
+  const navigation = useNavigation<BottomTabNavigationProp<RootTabParamList, 'Play'>>();
   const scrollRef = useRef<ScrollView>(null);
 
   const [section, setSection] = useState<GameSection>('all');
@@ -98,6 +102,15 @@ export default function GameScreen() {
   const [hidden, setHidden] = useState<number[]>([]);
   const [newBest, setNewBest] = useState(false);
   const [wordGame, setWordGame] = useState<WordGameKey | null>(null);
+
+  useEffect(() => {
+    return navigation.addListener('tabPress', () => {
+      setWordGame(null);
+      setPhase('lobby');
+      setSection('all');
+      scrollRef.current?.scrollTo({ y: 0, animated: true });
+    });
+  }, [navigation]);
 
   const question = questions[position];
   const answered = picked !== null || timedOut;

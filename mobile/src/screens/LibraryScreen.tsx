@@ -1,6 +1,9 @@
+import type { BottomTabNavigationProp } from '@react-navigation/bottom-tabs';
+import { useNavigation } from '@react-navigation/native';
 import { AlertTriangle, BookmarkX, Highlighter, LogIn, LogOut, Quote, Share2, Trash2 } from 'lucide-react-native';
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { Alert, Platform, Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import type { RootTabParamList } from '../navigation/types';
 import { useAuth } from '../auth/AuthProvider';
 import { useAuthSheet } from '../components/AuthSheet';
 import DisclaimerModal from '../components/DisclaimerModal';
@@ -44,6 +47,19 @@ export default function LibraryScreen() {
   const [activeStory, setActiveStory] = useState<StoryItem | null>(null);
   const [sessionMode, setSessionMode] = useState<StorySessionMode>(null);
   const [disclaimerOpen, setDisclaimerOpen] = useState(false);
+  const navigation = useNavigation<BottomTabNavigationProp<RootTabParamList, 'Library'>>();
+  const scrollRef = useRef<ScrollView>(null);
+
+  useEffect(() => {
+    return navigation.addListener('tabPress', () => {
+      setShelf('stories');
+      setSectionFilter('all');
+      setActiveStory(null);
+      setSessionMode(null);
+      setDisclaimerOpen(false);
+      scrollRef.current?.scrollTo({ y: 0, animated: true });
+    });
+  }, [navigation]);
 
   const catalogSaved = useMemo(
     () => savedStories.filter((story) => story.sectionSlug in sectionsMeta),
@@ -91,6 +107,7 @@ export default function LibraryScreen() {
   return (
     <View style={[styles.screen, { backgroundColor: colors.paper }]}>
       <ScrollView
+        ref={scrollRef}
         style={styles.scroll}
         contentContainerStyle={[styles.content, screenContent]}
         showsVerticalScrollIndicator={false}

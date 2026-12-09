@@ -1,3 +1,4 @@
+import type { BottomTabNavigationProp } from '@react-navigation/bottom-tabs';
 import { useNavigation } from '@react-navigation/native';
 import {
   ArrowRight,
@@ -12,7 +13,7 @@ import {
   Users,
 } from 'lucide-react-native';
 import type { LucideIcon } from 'lucide-react-native';
-import { useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import {
   Pressable,
   ScrollView,
@@ -38,6 +39,7 @@ import { useLibrary } from '../hooks/useLibrary';
 import { useMobileLayout } from '../hooks/useMobileLayout';
 import { useQuizResults } from '../hooks/useQuizResults';
 import { requestExplore } from '../navigation/exploreIntent';
+import type { RootTabParamList } from '../navigation/types';
 import {
   BODY_FONT_FAMILY,
   DISPLAY_FONT_FAMILY,
@@ -48,9 +50,7 @@ import {
 } from '../theme/tokens';
 import type { SectionSlug } from '../types/catalog';
 
-type HomeTabs = {
-  navigate: (screen: 'Explore' | 'Names' | 'Play' | 'Library' | 'Home') => void;
-};
+type HomeTabs = BottomTabNavigationProp<RootTabParamList, 'Home'>;
 
 const sectionIcons: Record<SectionSlug, LucideIcon> = {
   'qisas-al-anbiya': BookOpen,
@@ -67,12 +67,23 @@ export default function HomeScreen() {
   const { colors, isDark } = useTheme();
   const { padX, pillEndPad, screenContent } = useMobileLayout();
   const navigation = useNavigation<HomeTabs>();
+  const scrollRef = useRef<ScrollView>(null);
   const { stories } = useCatalog();
   const { savedCount } = useLibrary();
   const { summary: quizSummary } = useQuizResults();
 
   const [sectionFilter, setSectionFilter] = useState<SectionSlug | 'all'>('all');
   const [query, setQuery] = useState('');
+
+  const resetToLanding = useCallback(() => {
+    setSectionFilter('all');
+    setQuery('');
+    scrollRef.current?.scrollTo({ y: 0, animated: true });
+  }, []);
+
+  useEffect(() => {
+    return navigation.addListener('tabPress', resetToLanding);
+  }, [navigation, resetToLanding]);
 
   const emerald = brandGradients.emerald[isDark ? 'dark' : 'light'];
 
@@ -119,20 +130,26 @@ export default function HomeScreen() {
   return (
     <View style={[styles.screen, { backgroundColor: colors.paper }]}>
       <ScrollView
+        ref={scrollRef}
         style={styles.scroll}
         contentContainerStyle={[styles.content, screenContent]}
         keyboardShouldPersistTaps="handled"
         showsVerticalScrollIndicator={false}
       >
         <Row justify="space-between" align="center" style={styles.header}>
-          <View style={styles.brandBlock}>
+          <Pressable
+            onPress={resetToLanding}
+            accessibilityRole="button"
+            accessibilityLabel="Return to Home landing"
+            style={styles.brandBlock}
+          >
             <Text style={[styles.brand, { color: colors.ink }]} numberOfLines={1}>
               Stories of Islam
             </Text>
             <ArabicInline color={colors.emerald} style={styles.greetingAr} align="left">
               السلام عليكم ورحمة الله
             </ArabicInline>
-          </View>
+          </Pressable>
           <ModeToggle />
         </Row>
 

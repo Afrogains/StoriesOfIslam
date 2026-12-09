@@ -1,5 +1,7 @@
+import type { BottomTabNavigationProp } from '@react-navigation/bottom-tabs';
+import { useNavigation } from '@react-navigation/native';
 import { AlertTriangle, ChevronDown, ChevronUp, Headphones, Search } from 'lucide-react-native';
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   FlatList,
   Pressable,
@@ -7,6 +9,7 @@ import {
   TextInput,
   View,
 } from 'react-native';
+import type { RootTabParamList } from '../navigation/types';
 import { LinearGradient } from 'expo-linear-gradient';
 import BottomStickyCard, {
   type BottomStickyDeckMode,
@@ -51,6 +54,16 @@ export default function NamesScreen() {
   const [query, setQuery] = useState('');
   const [selected, setSelected] = useState<DivineName>(divineNames[0]);
   const [deckMode, setDeckMode] = useState<BottomStickyDeckMode>('idle');
+  const navigation = useNavigation<BottomTabNavigationProp<RootTabParamList, 'Names'>>();
+  const listRef = useRef<FlatList<DivineName | null>>(null);
+
+  useEffect(() => {
+    return navigation.addListener('tabPress', () => {
+      setQuery('');
+      setDeckMode('idle');
+      listRef.current?.scrollToOffset({ offset: 0, animated: true });
+    });
+  }, [navigation]);
   const goldGradient = brandGradients.gold[isDark ? 'dark' : 'light'];
   const namesMedia = useApprovedNamesMedia();
   const hasAudioFor = (number: number) => nameHasAudio(number, namesMedia.byNumber);
@@ -128,6 +141,7 @@ export default function NamesScreen() {
       </View>
 
       <FlatList
+        ref={listRef}
         data={gridData}
         keyExtractor={(item, index) => (item ? String(item.number) : `spacer-${index}`)}
         numColumns={2}
