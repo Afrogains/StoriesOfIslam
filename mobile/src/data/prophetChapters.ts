@@ -25,8 +25,8 @@ export type ProphetChapter = {
 };
 
 /**
- * Canonical Prophets chapters — extracted from the bundled Ibn Kathir
- * Stories of the Prophets English PDF (see public/sources/).
+ * Canonical Prophets chapters — sourced from Al-Imam Ibn Kathir's
+ * Stories of the Prophets (TTS-ready edition with Quran references).
  */
 const bySlug = pdfChapters as unknown as Record<string, ProphetChapter>;
 
@@ -131,7 +131,7 @@ export function prophetChapterToStoryItem(
     artworkUrl: existing?.artworkUrl ?? null,
     timedCues,
     isFavorite: existing?.isFavorite ?? false,
-    keyTakeaway: `Full account of ${chapter.nameEn} from the in-app Ibn Kathir PDF (${pageLabel}).`,
+    keyTakeaway: `Full account of ${chapter.nameEn} from Ibn Kathir’s Stories of the Prophets (TTS-ready edition with Quran references).`,
   };
 }
 

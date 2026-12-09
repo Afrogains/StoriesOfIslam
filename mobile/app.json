@@ -2,7 +2,7 @@
   "expo": {
     "name": "Stories of Islam",
     "slug": "stories-of-islam",
-    "version": "1.4.2",
+    "version": "1.4.6",
     "orientation": "portrait",
     "scheme": "storiesofislam",
     "userInterfaceStyle": "automatic",
@@ -13,7 +13,7 @@
     "ios": {
       "supportsTablet": true,
       "bundleIdentifier": "com.storiesofislam.app",
-      "buildNumber": "20",
+      "buildNumber": "24",
       "infoPlist": {
         "UIBackgroundModes": [
           "audio"
@@ -33,7 +33,7 @@
     },
     "android": {
       "package": "com.storiesofislam.app",
-      "versionCode": 20,
+      "versionCode": 24,
       "softwareKeyboardLayoutMode": "resize",
       "adaptiveIcon": {
         "foregroundImage": "./assets/adaptive-icon.png",
@@ -43,7 +43,8 @@
         "android.permission.INTERNET",
         "android.permission.FOREGROUND_SERVICE",
         "android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK",
-        "android.permission.WAKE_LOCK"
+        "android.permission.WAKE_LOCK",
+        "android.permission.VIBRATE"
       ]
     },
     "web": {
