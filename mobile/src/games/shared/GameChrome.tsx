@@ -45,11 +45,11 @@ export function GameHeader({
       ) : null}
       <View
         style={[styles.chip, { backgroundColor: alpha(colors.gold, 0.14) }]}
-        accessibilityLabel={`${hintsLeft} of ${ECONOMY.maxHintsPerLevel} hints left`}
+        accessibilityLabel={`Hints: ${hintsLeft} of ${ECONOMY.maxHintsPerLevel} left`}
       >
         <Lightbulb size={13} color={colors.gold} />
         <BodyStrong color={colors.gold}>
-          {hintsLeft}/{ECONOMY.maxHintsPerLevel}
+          Hints: {hintsLeft}/{ECONOMY.maxHintsPerLevel}
         </BodyStrong>
       </View>
     </Row>

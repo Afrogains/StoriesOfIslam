@@ -13,7 +13,7 @@ export type Columns = Bubble[][];
 
 export type BubbleEvent =
   | { type: 'pop'; word: string; points: number; relayered: boolean }
-  | { type: 'hint'; word: string }
+  | { type: 'hint'; word: string; revealedCount: number }
   | { type: 'noHint' }
   | { type: 'shuffle' }
   | { type: 'complete'; score: number };
@@ -27,6 +27,8 @@ export type BubbleState = {
   found: string[];
   score: number;
   hintedWords: string[];
+  /** Number of prefix letters progressively revealed for each hinted word. */
+  hintProgress: Record<string, number>;
   /** Successful hint uses on this level (capped by ECONOMY.maxHintsPerLevel). */
   hintsUsed: number;
   hintBubbleId: string | null;
@@ -83,6 +85,7 @@ export function createBubbleState(level: BubbleLevel, seed: number | string = le
     found: [],
     score: 0,
     hintedWords: [],
+    hintProgress: {},
     hintsUsed: 0,
     hintBubbleId: null,
     lastEvent: null,
@@ -177,15 +180,30 @@ export function shuffleBoard(state: BubbleState, seed: number | string): BubbleS
   return withEvent({ ...state, columns, selection: [], hintBubbleId: null }, { type: 'shuffle' });
 }
 
-/** Picks a remaining word that is spellable right now and highlights a bubble holding its first letter. */
-export function hintFor(state: BubbleState): { word: string; bubbleId: string } | null {
+/**
+ * Picks a remaining word that is spellable right now and highlights a bubble holding
+ * its next unrevealed letter (starting with the first letter, progressing on repeat hints).
+ */
+export function hintFor(state: BubbleState): { word: string; bubbleId: string; revealedCount: number } | null {
   const reachable = reachableBubbles(state.columns);
   const letters = reachable.map((bubble) => bubble.letter);
   const candidates = remainingWords(state).filter((word) => canSpell(word, letters));
-  const word = candidates.find((candidate) => !state.hintedWords.includes(candidate)) ?? candidates[0];
+  if (!candidates.length) return null;
+
+  const unhinted = candidates.find((candidate) => !state.hintedWords.includes(candidate));
+  const word =
+    unhinted ??
+    [...candidates].sort((a, b) => (state.hintProgress[a] ?? 0) - (state.hintProgress[b] ?? 0))[0];
   if (!word) return null;
-  const bubble = reachable.find((candidate) => candidate.letter === word[0]);
-  return bubble ? { word, bubbleId: bubble.id } : null;
+
+  const alreadyRevealed = state.hintProgress[word] ?? 0;
+  const letterIndex = Math.min(alreadyRevealed, word.length - 1);
+  const targetLetter = word[letterIndex];
+  const bubble =
+    reachable.find((candidate) => candidate.letter === targetLetter) ??
+    reachable.find((candidate) => candidate.letter === word[0]);
+  if (!bubble) return null;
+  return { word, bubbleId: bubble.id, revealedCount: Math.min(word.length, alreadyRevealed + 1) };
 }
 
 export function applyHint(state: BubbleState): BubbleState {
@@ -199,8 +217,9 @@ export function applyHint(state: BubbleState): BubbleState {
       hintBubbleId: hint.bubbleId,
       hintsUsed: state.hintsUsed + 1,
       hintedWords: state.hintedWords.includes(hint.word) ? state.hintedWords : [...state.hintedWords, hint.word],
+      hintProgress: { ...state.hintProgress, [hint.word]: hint.revealedCount },
     },
-    { type: 'hint', word: hint.word },
+    { type: 'hint', word: hint.word, revealedCount: hint.revealedCount },
   );
 }
 

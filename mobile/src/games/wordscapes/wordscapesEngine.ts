@@ -8,6 +8,12 @@ export type GridCell = { x: number; y: number; letter: string; words: string[] }
 
 export type SubmitResult = 'found' | 'repeat' | 'bonus' | 'bonusRepeat' | 'short' | 'invalid';
 
+export type WordscapesHintClue = {
+  word: string;
+  clue: string;
+  letter: string;
+};
+
 export type WordscapesState = {
   levelId: string;
   wheel: string[];
@@ -17,6 +23,8 @@ export type WordscapesState = {
   bonusFound: string[];
   /** Successful hint uses on this level (capped by ECONOMY.maxHintsPerLevel). */
   hintsUsed: number;
+  /** Contextual story clue for the word most recently revealed by a hint. */
+  hintClue: WordscapesHintClue | null;
   lastResult: { result: SubmitResult; word: string } | null;
   eventId: number;
 };
@@ -57,6 +65,7 @@ export function createWordscapesState(level: WordscapesLevel, seed: number | str
     revealed: [],
     bonusFound: [],
     hintsUsed: 0,
+    hintClue: null,
     lastResult: null,
     eventId: 0,
   };
@@ -112,7 +121,8 @@ export function submitWord(
     if (state.found.includes(word)) return emit({}, 'repeat');
     const cells = buildCells(level);
     const found = absorbRevealedWords({ ...state, found: [...state.found, word] }, level, cells);
-    return emit({ found }, 'found');
+    const hintClue = state.hintClue && found.includes(state.hintClue.word) ? null : state.hintClue;
+    return emit({ found, hintClue }, 'found');
   }
   const isBonus = (level.bonusWords.map(normalizeWord).includes(word) || lexicon.has(word)) && canSpell(word, level.availableLetters);
   if (isBonus) {
@@ -136,8 +146,21 @@ export function revealHint(state: WordscapesState, level: WordscapesLevel): Word
     });
     if (!hidden) continue;
     const revealed = [...state.revealed, cellKey(hidden.x, hidden.y)];
-    const next = { ...state, revealed, hintsUsed: state.hintsUsed + 1 };
-    return { ...next, found: absorbRevealedWords(next, level, cells), eventId: state.eventId + 1, lastResult: null };
+    const word = normalizeWord(placed.word);
+    const next = {
+      ...state,
+      revealed,
+      hintsUsed: state.hintsUsed + 1,
+      hintClue: { word, clue: placed.clue, letter: hidden.letter },
+    };
+    const found = absorbRevealedWords(next, level, cells);
+    return {
+      ...next,
+      found,
+      hintClue: found.includes(word) ? null : next.hintClue,
+      eventId: state.eventId + 1,
+      lastResult: null,
+    };
   }
   return null;
 }

@@ -62,13 +62,27 @@ function BubbleButton({
   );
 }
 
-function WordSlots({ words, found, hintWord }: { words: string[]; found: string[]; hintWord: string | null }) {
+function WordSlots({
+  words,
+  found,
+  hintWord,
+  hintProgress,
+}: {
+  words: string[];
+  found: string[];
+  hintWord: string | null;
+  hintProgress: Record<string, number>;
+}) {
   const { colors } = useTheme();
   return (
     <View style={styles.slots}>
       {words.map((word) => {
         const done = found.includes(word);
-        const hinted = !done && word === hintWord;
+        const revealed = Math.min(word.length, hintProgress[word] ?? 0);
+        const hinted = !done && (word === hintWord || revealed > 0);
+        const preview = hinted
+          ? [...word].map((ch, idx) => (idx < Math.max(1, revealed) ? ch : '_')).join(' ')
+          : '_ '.repeat(word.length).trim();
         return (
           <View
             key={word}
@@ -76,13 +90,13 @@ function WordSlots({ words, found, hintWord }: { words: string[]; found: string[
               styles.slot,
               {
                 borderColor: done ? colors.emerald : hinted ? colors.gold : colors.border,
-                backgroundColor: done ? alpha(colors.emerald, 0.12) : 'transparent',
+                backgroundColor: done ? alpha(colors.emerald, 0.12) : hinted ? alpha(colors.gold, 0.08) : 'transparent',
               },
             ]}
             accessibilityLabel={done ? `${word}, found` : `${word.length}-letter word, not found yet`}
           >
             <Small color={done ? colors.emerald : hinted ? colors.gold : colors.inkSubtle} style={styles.slotText}>
-              {done ? word : hinted ? `${word[0]}${' _'.repeat(word.length - 1)}` : '_ '.repeat(word.length).trim()}
+              {done ? word : preview}
             </Small>
           </View>
         );
@@ -171,7 +185,7 @@ export default function WordBubblesGame({ onExit, contentStyle }: { onExit: () =
         ) : null}
       </GameCard>
 
-      <WordSlots words={state.words} found={state.found} hintWord={game.hintWord} />
+      <WordSlots words={state.words} found={state.found} hintWord={game.hintWord} hintProgress={state.hintProgress} />
 
       {game.complete ? (
         <Animated.View entering={ZoomIn.springify()}>
@@ -290,7 +304,7 @@ export default function WordBubblesGame({ onExit, contentStyle }: { onExit: () =
           <Row gap={10}>
             <OutlineButton label="Shuffle" icon={Shuffle} onPress={game.shuffle} style={styles.flex} />
             <GradientButton
-              label={game.hintsLeft ? `Hint · ${game.hintsLeft} left` : 'No hints left'}
+              label={`Hints: ${game.hintsLeft}/${ECONOMY.maxHintsPerLevel}`}
               icon={Lightbulb}
               gradient={gold}
               disabled={!game.canHint}

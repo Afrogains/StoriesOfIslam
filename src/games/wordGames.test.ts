@@ -228,11 +228,14 @@ describe('Word Bubbles engine', () => {
     expect(solved.score).toBe(word.length * 10);
   });
 
-  it('stops after three hints on a level', () => {
+  it('stops after three hints on a level and progressively reveals letters', () => {
     let state = createBubbleState(bubbleLevels[2], 'hint-cap');
     for (let index = 0; index < ECONOMY.maxHintsPerLevel; index += 1) {
       state = applyHint(state);
       expect(state.lastEvent?.type).toBe('hint');
+      if (state.lastEvent?.type === 'hint') {
+        expect(state.hintProgress[state.lastEvent.word]).toBeGreaterThanOrEqual(1);
+      }
     }
     const blocked = applyHint(state);
     expect(blocked.lastEvent?.type).toBe('noHint');
@@ -274,13 +277,16 @@ describe('Wordscapes engine', () => {
     }
   });
 
-  it('allows up to three hints per level, then blocks further reveals', () => {
+  it('allows up to three hints per level with story clues, then blocks further reveals', () => {
     let state = createWordscapesState(level);
     for (let index = 0; index < 3; index += 1) {
       const next = revealHint(state, level);
       expect(next, `hint ${index + 1}`).not.toBeNull();
       state = next!;
       expect(state.hintsUsed).toBe(index + 1);
+      if (!state.found.includes(state.hintClue?.word ?? '')) {
+        expect(state.hintClue?.clue.length ?? 0).toBeGreaterThan(5);
+      }
     }
     expect(revealHint(state, level)).toBeNull();
     expect(state.hintsUsed).toBe(3);

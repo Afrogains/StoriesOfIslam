@@ -4,6 +4,7 @@ import {
   Crown,
   Flame,
   Gamepad2,
+  Lightbulb,
   LogIn,
   Medal,
   RotateCcw,
@@ -45,6 +46,7 @@ import type { SectionSlug } from '../types/catalog';
 
 const ROUND_SIZE = 10;
 const SECONDS_PER_QUESTION = 20;
+const MAX_ROUND_HINTS = 3;
 
 type Phase = 'lobby' | 'playing' | 'results';
 
@@ -90,7 +92,9 @@ export default function GameScreen() {
   const [streak, setStreak] = useState(0);
   const [bestStreak, setBestStreak] = useState(0);
   const [lastPoints, setLastPoints] = useState(0);
-  const [fiftyUsed, setFiftyUsed] = useState(false);
+  const [hintsUsed, setHintsUsed] = useState(0);
+  const [questionHintStage, setQuestionHintStage] = useState(0);
+  const [hintClue, setHintClue] = useState<string | null>(null);
   const [hidden, setHidden] = useState<number[]>([]);
   const [newBest, setNewBest] = useState(false);
   const [wordGame, setWordGame] = useState<WordGameKey | null>(null);
@@ -98,6 +102,7 @@ export default function GameScreen() {
   const question = questions[position];
   const answered = picked !== null || timedOut;
   const accent = question ? sectionAccent(question.sectionSlug, isDark).primary : colors.emerald;
+  const hintsLeft = Math.max(0, MAX_ROUND_HINTS - hintsUsed);
 
   useEffect(() => {
     if (user) void loadLeaderboard(section);
@@ -127,7 +132,9 @@ export default function GameScreen() {
     setStreak(0);
     setBestStreak(0);
     setLastPoints(0);
-    setFiftyUsed(false);
+    setHintsUsed(0);
+    setQuestionHintStage(0);
+    setHintClue(null);
     setHidden([]);
     setNewBest(false);
     setPhase('playing');
@@ -147,11 +154,33 @@ export default function GameScreen() {
     setScore((value) => value + points);
   };
 
-  const useFifty = () => {
-    if (!question || fiftyUsed || answered) return;
-    const wrong = question.options.map((_, index) => index).filter((index) => index !== question.answerIndex);
-    setHidden(wrong.sort(() => Math.random() - 0.5).slice(0, 2));
-    setFiftyUsed(true);
+  const useProgressiveHint = () => {
+    if (!question || hintsLeft <= 0 || answered || questionHintStage >= 3) return;
+    const nextStage = questionHintStage + 1;
+    const wrongRemaining = question.options
+      .map((_, index) => index)
+      .filter((index) => index !== question.answerIndex && !hidden.includes(index));
+
+    if (nextStage === 1) {
+      const toHide = wrongRemaining.sort(() => Math.random() - 0.5).slice(0, 2);
+      setHidden((prev) => [...prev, ...toHide]);
+    } else if (nextStage === 2) {
+      const sourceStory = stories.find((item) => item.id === question.storyId);
+      const answer = question.options[question.answerIndex] ?? '';
+      const clueParts = [
+        sourceStory?.figureName ? `Figure: ${sourceStory.figureName}` : null,
+        sourceStory?.sourceCitation ? `Source: ${sourceStory.sourceCitation}` : null,
+        answer ? `Starts with “${answer.trim().slice(0, 1).toUpperCase()}”` : null,
+      ].filter(Boolean);
+      setHintClue(clueParts.join(' · ') || `Collection: ${sectionsMeta[question.sectionSlug].title}`);
+    } else if (nextStage === 3 && wrongRemaining.length > 0) {
+      setHidden((prev) => [...prev, wrongRemaining[0]]);
+    } else {
+      return;
+    }
+
+    setQuestionHintStage(nextStage);
+    setHintsUsed((value) => value + 1);
   };
 
   const next = async () => {
@@ -160,6 +189,8 @@ export default function GameScreen() {
       setPicked(null);
       setTimedOut(false);
       setHidden([]);
+      setQuestionHintStage(0);
+      setHintClue(null);
       setSecondsLeft(SECONDS_PER_QUESTION);
       scrollRef.current?.scrollTo({ y: 0, animated: true });
       return;
@@ -266,8 +297,8 @@ export default function GameScreen() {
                 <Small>100 points per answer, +5 per second left, +50 on a 3-answer streak</Small>
               </Row>
               <Row gap={8} align="center">
-                <Sparkles size={14} color={colors.inkMuted} />
-                <Small>One 50:50 lifeline per round</Small>
+                <Lightbulb size={14} color={colors.inkMuted} />
+                <Small>Up to {MAX_ROUND_HINTS} progressive hints per round (eliminate options & reveal clues)</Small>
               </Row>
             </View>
 
@@ -344,6 +375,18 @@ export default function GameScreen() {
                 }}
                 accent={accent}
               />
+              {hintClue && !answered ? (
+                <Row
+                  gap={6}
+                  align="flex-start"
+                  style={[styles.hintBanner, { backgroundColor: alpha(colors.gold, isDark ? 0.16 : 0.1), borderColor: alpha(colors.gold, 0.35) }]}
+                >
+                  <Lightbulb size={14} color={colors.gold} style={styles.hintIcon} />
+                  <Small color={colors.gold} style={styles.flex}>
+                    {hintClue}
+                  </Small>
+                </Row>
+              ) : null}
               {timedOut && picked === null ? <BodyStrong color="#DC2626">Time’s up!</BodyStrong> : null}
               {answered && lastPoints > 0 ? <BodyStrong color={colors.gold}>+{lastPoints} points</BodyStrong> : null}
             </View>
@@ -358,10 +401,10 @@ export default function GameScreen() {
               />
             ) : (
               <OutlineButton
-                label={fiftyUsed ? '50:50 used' : 'Use 50:50 lifeline'}
-                icon={Sparkles}
-                disabled={fiftyUsed}
-                onPress={useFifty}
+                label={`Hints: ${hintsLeft}/${MAX_ROUND_HINTS}`}
+                icon={Lightbulb}
+                disabled={hintsLeft <= 0 || questionHintStage >= 3}
+                onPress={useProgressiveHint}
               />
             )}
             <Pressable onPress={() => setPhase('lobby')} accessibilityRole="button" style={styles.quit}>
@@ -436,6 +479,8 @@ const styles = StyleSheet.create({
   },
   scoreBox: { alignItems: 'flex-end' },
   questionCard: { borderWidth: 1, borderRadius: radius.xl, padding: 16, gap: 10 },
+  hintBanner: { borderWidth: 1, borderRadius: radius.md, paddingHorizontal: 10, paddingVertical: 8 },
+  hintIcon: { marginTop: 2 },
   quit: { alignSelf: 'center', padding: 8 },
   results: { gap: 14 },
   bigScore: { fontSize: 40, lineHeight: 46, textAlign: 'center' },

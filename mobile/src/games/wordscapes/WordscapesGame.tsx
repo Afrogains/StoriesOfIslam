@@ -118,6 +118,16 @@ export default function WordscapesGame({ onExit, contentStyle }: { onExit: () =>
       <GameCard tint={colors.emerald}>
         <Overline color={colors.emerald}>{chapter.title}</Overline>
         <Body color={colors.ink}>{level.storyClue}</Body>
+        {state.hintClue ? (
+          <Animated.View entering={FadeIn}>
+            <Row gap={6} align="flex-start">
+              <Lightbulb size={14} color={colors.gold} style={styles.iconNudge} />
+              <Small color={colors.gold} style={styles.flex}>
+                Hint ({state.hintClue.word.length} letters · revealed “{state.hintClue.letter}”): {state.hintClue.clue}
+              </Small>
+            </Row>
+          </Animated.View>
+        ) : null}
       </GameCard>
 
       <CrosswordGrid
@@ -183,35 +193,33 @@ export default function WordscapesGame({ onExit, contentStyle }: { onExit: () =>
           </Row>
         </Animated.View>
       ) : (
-        <Row gap={12} align="center" justify="center">
-          <Pressable
-            onPress={game.shuffle}
-            accessibilityRole="button"
-            accessibilityLabel="Shuffle letters"
-            style={[styles.round, { borderColor: colors.border, backgroundColor: colors.card }]}
-          >
-            <Shuffle size={18} color={colors.ink} />
-          </Pressable>
-          <LetterWheel
-            letters={state.wheel}
-            size={wheelSize}
-            onPathChange={setSwipeWord}
-            onSubmit={game.submit}
-            onLetter={feedback.tap}
-          />
-          <Pressable
-            onPress={game.hint}
-            disabled={!game.canHint}
-            accessibilityRole="button"
-            accessibilityLabel={game.hintsLeft ? `Reveal a letter, ${game.hintsLeft} hints left` : 'No hints left'}
-            style={[styles.round, { borderColor: alpha(colors.gold, 0.5), backgroundColor: alpha(colors.gold, 0.12), opacity: game.canHint ? 1 : 0.4 }]}
-          >
-            <Lightbulb size={18} color={colors.gold} />
-            <Caption color={colors.gold} style={styles.cost}>
-              {game.hintsLeft}/{ECONOMY.maxHintsPerLevel}
+        <View style={styles.wheelSection}>
+          <View style={styles.wheelWrap}>
+            <LetterWheel
+              letters={state.wheel}
+              size={wheelSize}
+              onPathChange={setSwipeWord}
+              onSubmit={game.submit}
+              onLetter={feedback.tap}
+            />
+          </View>
+          <Row gap={10}>
+            <OutlineButton label="Shuffle" icon={Shuffle} onPress={game.shuffle} style={styles.flex} />
+            <GradientButton
+              label={`Hints: ${game.hintsLeft}/${ECONOMY.maxHintsPerLevel}`}
+              icon={Lightbulb}
+              gradient={gold}
+              disabled={!game.canHint}
+              onPress={game.hint}
+              style={styles.flex}
+            />
+          </Row>
+          {!game.hintsLeft ? (
+            <Caption style={styles.center}>
+              You used all {ECONOMY.maxHintsPerLevel} hints for this level. Shuffle or swipe to finish.
             </Caption>
-          </Pressable>
-        </Row>
+          ) : null}
+        </View>
       )}
 
       <Pressable
@@ -252,6 +260,9 @@ const styles = StyleSheet.create({
   previewText: { letterSpacing: 3, fontSize: 20, lineHeight: 28 },
   round: { width: 44, height: 44, borderRadius: 22, borderWidth: 1, alignItems: 'center', justifyContent: 'center' },
   cost: { fontSize: 10, lineHeight: 12, fontWeight: '800' },
+  iconNudge: { marginTop: 2 },
+  wheelSection: { gap: 12 },
+  wheelWrap: { alignItems: 'center', justifyContent: 'center' },
   chest: { borderRadius: radius.lg, borderWidth: 1, padding: 12 },
   chestBody: { marginTop: 6 },
   section: { marginTop: 8 },
