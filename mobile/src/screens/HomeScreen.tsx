@@ -5,14 +5,14 @@ import {
   BookOpen,
   ClipboardCheck,
   FolderOpen,
-  TrendingUp,
   Headphones,
   Search,
   Sparkles,
+  TrendingUp,
   Users,
 } from 'lucide-react-native';
 import type { LucideIcon } from 'lucide-react-native';
-import { useEffect, useMemo, useState } from 'react';
+import { useState } from 'react';
 import {
   Pressable,
   ScrollView,
@@ -24,15 +24,9 @@ import {
 import CollapsiblePanel from '../components/CollapsiblePanel';
 import FeaturedHadithCard from '../components/FeaturedHadithCard';
 import ModeToggle from '../components/ModeToggle';
-import StorySessionModal, { type StorySessionMode } from '../components/StorySessionModal';
 import {
   ArabicInline,
-  Body,
-  BodyStrong,
-  Caption,
-  Overline,
   Pill,
-  ProgressBar,
   Row,
   Small,
   useTheme,
@@ -40,16 +34,9 @@ import {
 import { useCatalog } from '../data/CatalogProvider';
 import { SECTION_ORDER } from '../data/catalogBrowse';
 import { sectionsMeta } from '../data/catalogMeta';
-import { useLastActiveStory } from '../hooks/useLastActiveStory';
 import { useLibrary } from '../hooks/useLibrary';
 import { useMobileLayout } from '../hooks/useMobileLayout';
 import { useQuizResults } from '../hooks/useQuizResults';
-import {
-  EMPTY_READING_BOOKMARK,
-  formatReadingPercent,
-  type ReadingBookmark,
-} from '../hooks/readingBookmark';
-import { useReadingBookmark } from '../hooks/useReadingBookmark';
 import { requestExplore } from '../navigation/exploreIntent';
 import {
   BODY_FONT_FAMILY,
@@ -59,10 +46,10 @@ import {
   radius,
   shadow,
 } from '../theme/tokens';
-import type { SectionSlug, StoryItem } from '../types/catalog';
+import type { SectionSlug } from '../types/catalog';
 
 type HomeTabs = {
-  navigate: (screen: 'Explore' | 'Names' | 'Library' | 'Home') => void;
+  navigate: (screen: 'Explore' | 'Names' | 'Play' | 'Library' | 'Home') => void;
 };
 
 const sectionIcons: Record<SectionSlug, LucideIcon> = {
@@ -73,8 +60,8 @@ const sectionIcons: Record<SectionSlug, LucideIcon> = {
 };
 
 /**
- * Home — cream catalog layout: brand, section pills, daily featured hadith,
- * search, continue reading, and progress.
+ * Home — cream catalog layout: brand header, section pills, search,
+ * daily featured hadith, and the Progress section underneath.
  */
 export default function HomeScreen() {
   const { colors, isDark } = useTheme();
@@ -82,43 +69,12 @@ export default function HomeScreen() {
   const navigation = useNavigation<HomeTabs>();
   const { stories } = useCatalog();
   const { savedCount } = useLibrary();
-  const { lastActive, refresh, markActive } = useLastActiveStory();
   const { summary: quizSummary } = useQuizResults();
 
   const [sectionFilter, setSectionFilter] = useState<SectionSlug | 'all'>('all');
   const [query, setQuery] = useState('');
-  const [activeStory, setActiveStory] = useState<StoryItem | null>(null);
-  const [sessionMode, setSessionMode] = useState<StorySessionMode>(null);
 
   const emerald = brandGradients.emerald[isDark ? 'dark' : 'light'];
-
-  const continueStory = useMemo(() => {
-    if (!stories.length || !lastActive.storyId) return null;
-    return stories.find((story) => story.id === lastActive.storyId) ?? null;
-  }, [stories, lastActive.storyId]);
-
-  const storyId = continueStory?.id ?? '';
-  const { load: loadReadBookmark } = useReadingBookmark(storyId || 'none');
-  const [bookmark, setBookmark] = useState<ReadingBookmark>(EMPTY_READING_BOOKMARK);
-
-  useEffect(() => {
-    void refresh();
-  }, [refresh, stories.length]);
-
-  useEffect(() => {
-    if (!continueStory) {
-      setBookmark(EMPTY_READING_BOOKMARK);
-      return;
-    }
-    void loadReadBookmark().then(setBookmark);
-  }, [continueStory, loadReadBookmark]);
-
-  const openResume = () => {
-    if (!continueStory) return;
-    void markActive(continueStory.id, 'read');
-    setActiveStory(continueStory);
-    setSessionMode('read');
-  };
 
   const goExplore = (section: SectionSlug | 'all' = 'all', search = '') => {
     requestExplore({ section, query: search });
@@ -249,87 +205,11 @@ export default function HomeScreen() {
         <CollapsiblePanel
           storageKey="progress"
           title="Your progress"
-          summary={
-            continueStory
-              ? `Resume · ${continueStory.title} · ${formatReadingPercent(bookmark.percent)}`
-              : `${savedCount} saved · ${quizSummary.chapters} chapter ${quizSummary.chapters === 1 ? 'check' : 'checks'}${quizSummary.chapters ? ` · ${Math.round(quizSummary.accuracy * 100)}% correct` : ''}`
-          }
+          summary={`${savedCount} saved · ${quizSummary.chapters} chapter ${quizSummary.chapters === 1 ? 'check' : 'checks'}${quizSummary.chapters ? ` · ${Math.round(quizSummary.accuracy * 100)}% correct` : ''}`}
           icon={TrendingUp}
           tint={colors.gold}
+          defaultOpen
         >
-          {continueStory ? (
-            <Pressable
-              onPress={openResume}
-              accessibilityRole="button"
-              accessibilityLabel={`Continue reading ${continueStory.title}, ${formatReadingPercent(bookmark.percent)}${bookmark.heading ? `, last section ${bookmark.heading}` : ''}${bookmark.line ? `, last line ${bookmark.line}` : ''}`}
-              style={({ pressed }) => [
-                styles.continueCard,
-                {
-                  backgroundColor: colors.card,
-                  borderColor: colors.border,
-                  opacity: pressed ? 0.9 : 1,
-                },
-                shadow('sm', isDark),
-              ]}
-            >
-              <Row justify="space-between" align="center">
-                <Overline color={colors.emerald}>Continue reading</Overline>
-                <Caption color={colors.emerald} style={styles.continuePercent}>
-                  {formatReadingPercent(bookmark.percent)}
-                </Caption>
-              </Row>
-              <BodyStrong style={styles.continueTitle} numberOfLines={2}>
-                {continueStory.title}
-              </BodyStrong>
-              <Small color={colors.inkMuted} numberOfLines={1}>
-                {bookmark.heading
-                  ? `Last section · ${bookmark.heading}`
-                  : `${continueStory.figureName}${bookmark.y > 0 ? ' · in progress' : ''}`}
-              </Small>
-              {bookmark.line ? (
-                <View
-                  style={[
-                    styles.lastLineBox,
-                    {
-                      backgroundColor: isDark ? colors.cardAlt : colors.subtleBg,
-                      borderLeftColor: colors.gold,
-                    },
-                  ]}
-                  accessibilityLabel={`Last line read: ${bookmark.line}`}
-                >
-                  <Caption color={colors.gold} style={styles.lastLineLabel}>
-                    Last line read
-                  </Caption>
-                  <Body numberOfLines={3} style={styles.lastLineText}>
-                    {bookmark.line}
-                  </Body>
-                </View>
-              ) : (
-                <Caption color={colors.inkSubtle} numberOfLines={1}>
-                  {sectionsMeta[continueStory.sectionSlug]?.title}
-                </Caption>
-              )}
-              <Row align="center" gap={10}>
-                <View style={styles.continueBar}>
-                  <ProgressBar
-                    value={bookmark.percent}
-                    gradient={brandGradients.gold[isDark ? 'dark' : 'light']}
-                    height={5}
-                  />
-                </View>
-                <Caption color={colors.inkMuted} style={styles.continuePercentTick}>
-                  {formatReadingPercent(bookmark.percent)}
-                </Caption>
-              </Row>
-              <Row gap={7} style={styles.continueAction} align="center">
-                <BookOpen size={16} color={colors.emerald} strokeWidth={2.25} />
-                <BodyStrong color={colors.emerald} style={styles.continueActionLabel}>
-                  Resume reading
-                </BodyStrong>
-              </Row>
-            </Pressable>
-          ) : null}
-
           <View style={styles.metricsGrid}>
             {metrics.map((metric) => {
               const Icon = metric.icon;
@@ -367,20 +247,6 @@ export default function HomeScreen() {
           </View>
         </CollapsiblePanel>
       </ScrollView>
-
-      <StorySessionModal
-        story={activeStory}
-        mode={sessionMode}
-        onChangeMode={(mode) => {
-          setSessionMode(mode);
-          if (!mode) {
-            setActiveStory(null);
-            void refresh();
-          } else if (activeStory) {
-            void markActive(activeStory.id, mode);
-          }
-        }}
-      />
     </View>
   );
 }
@@ -426,28 +292,6 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  continueCard: {
-    borderWidth: 1,
-    borderRadius: radius.xl,
-    padding: 16,
-    gap: 8,
-    marginBottom: 12,
-  },
-  continueTitle: { fontSize: 15, lineHeight: 21 },
-  continuePercent: { fontWeight: '800' },
-  continueBar: { flex: 1, minWidth: 0 },
-  continuePercentTick: { fontVariant: ['tabular-nums'], fontWeight: '700' },
-  lastLineBox: {
-    borderLeftWidth: 3,
-    borderRadius: radius.md,
-    paddingVertical: 8,
-    paddingHorizontal: 10,
-    gap: 3,
-  },
-  lastLineLabel: { fontWeight: '800', letterSpacing: 0.3 },
-  lastLineText: { fontSize: 14, lineHeight: 20, fontStyle: 'italic' },
-  continueAction: { marginTop: 6 },
-  continueActionLabel: { fontSize: 13, lineHeight: 18 },
   metricsGrid: {
     flexDirection: 'row',
     flexWrap: 'wrap',
@@ -481,5 +325,4 @@ const styles = StyleSheet.create({
     fontWeight: '800',
     letterSpacing: -0.4,
   },
-  pressed: { opacity: 0.92 },
 });
