@@ -5,7 +5,7 @@
 export const IBN_KATHIR_PDF = {
   title: 'Stories of the Prophets',
   author: 'Al-Imam Ibn Kathir',
-  edition: 'English PDF (Kalamullah / bundled in-app)',
+  edition: 'TTS-ready edition with Quran references',
   /** Served from Expo web public/ and available as a static asset path. */
   publicPath: '/sources/ibn-kathir-stories-of-the-prophets.pdf',
   pageCount: 227,
