@@ -68,8 +68,7 @@ export default function ProphetStoryPage({
         <View style={styles.topMeta}>
           <Overline color={colors.emerald}>Stories of the Prophets</Overline>
           <Caption color={colors.inkMuted}>
-            Ibn Kathir · English PDF source
-            {chapter.pdfPageStart ? ` · p. ${chapter.pdfPageStart}` : ''}
+            Al-Imam Ibn Kathir · With Quran references
           </Caption>
         </View>
         <Pressable
@@ -132,12 +131,8 @@ export default function ProphetStoryPage({
           <Quote size={16} color={colors.gold} />
           <View style={styles.noteCopy}>
             <Body color={colors.inkMuted} style={styles.noteText}>
-              Text for this prophet is taken from the in-app Ibn
-              Kathir Stories of the Prophets English PDF
-              {chapter.pdfPageStart && chapter.pdfPageEnd
-                ? ` (pages ${chapter.pdfPageStart}–${chapter.pdfPageEnd})`
-                : ''}
-              .
+              Text for this prophet is from Al-Imam Ibn Kathir’s Stories of the
+              Prophets (TTS-ready edition with Quran references).
             </Body>
             <Pressable
               onPress={() => void openIbnKathirPdf(chapter.pdfPageStart)}

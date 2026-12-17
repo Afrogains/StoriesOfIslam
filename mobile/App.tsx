@@ -31,6 +31,7 @@ import GameScreen from './src/screens/GameScreen';
 import HomeScreen from './src/screens/HomeScreen';
 import LibraryScreen from './src/screens/LibraryScreen';
 import NamesScreen from './src/screens/NamesScreen';
+import type { RootTabParamList } from './src/navigation/types';
 import {
   BODY_FONT_FAMILY,
   alpha,
@@ -42,13 +43,7 @@ import {
 
 void SplashScreen.preventAutoHideAsync().catch(() => undefined);
 
-export type RootTabParamList = {
-  Home: undefined;
-  Explore: undefined;
-  Names: undefined;
-  Play: undefined;
-  Library: undefined;
-};
+export type { RootTabParamList };
 
 const Tab = createBottomTabNavigator<RootTabParamList>();
 const queryClient = new QueryClient({

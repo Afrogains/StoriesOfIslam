@@ -3,7 +3,7 @@
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
-ALLOW='mobile/src/data/mockHome\.ts|mobile/src/data/mockStory\.ts|db/seed\.json'
+ALLOW='db/seed\.json'
 
 hits="$(rg -n 'cdn\.storiesofislam\.example|https?://[^\"'\'' ]+\.example/(audio|artwork)/' \
   -g '!node_modules' -g '!mobile/node_modules' -g '!mobile/dist' -g '!package-lock.json' \

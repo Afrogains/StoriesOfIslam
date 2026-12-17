@@ -16,10 +16,10 @@ export interface ProphetFigure {
 
 export const PROPHETS_SERIES = {
   title: 'Stories of the Prophets',
-  author: 'Ibn Kathir',
-  credit: 'Ibn Kathir — Stories of the Prophets (in-app PDF)',
+  author: 'Al-Imam Ibn Kathir',
+  credit: 'Al-Imam Ibn Kathir — Stories of the Prophets (TTS-ready edition with Quran references)',
   description:
-    'Chronological messengers of Allah from the bundled English PDF of Ibn Kathir’s Qisas al-Anbiya. Reading uses that source edition; listening is incoming.',
+    'Chronological messengers of Allah from Al-Imam Ibn Kathir’s Stories of the Prophets (TTS-ready edition with Quran references).',
   pdfPath: '/sources/ibn-kathir-stories-of-the-prophets.pdf',
 } as const;
 

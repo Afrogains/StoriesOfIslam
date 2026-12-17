@@ -27,7 +27,7 @@ export const SEERAH_PARTS: SeerahPartDef[] = [
     summaryEn:
       'Birth, orphanhood, the journey to Busra, his honest character, and marriage to Khadijah.',
     fromSection: 0,
-    toSection: 7,
+    toSection: 8,
   },
   {
     sortOrder: 2,
@@ -35,8 +35,8 @@ export const SEERAH_PARTS: SeerahPartDef[] = [
     titleEn: 'The First Call',
     titleAr: 'بدء الدعوة',
     summaryEn:
-      'The first visions, the command to rise and warn, the earliest companions, and the start of public preaching.',
-    fromSection: 8,
+      'The first revelation, the command to rise and warn, the earliest companions, and the start of public preaching.',
+    fromSection: 9,
     toSection: 15,
   },
   {
@@ -47,7 +47,7 @@ export const SEERAH_PARTS: SeerahPartDef[] = [
     summaryEn:
       'Persecution, the migration to Abyssinia, Abu Talib’s protection, Umar’s Islam, and the Year of Sorrow.',
     fromSection: 16,
-    toSection: 24,
+    toSection: 26,
   },
   {
     sortOrder: 4,
@@ -56,8 +56,8 @@ export const SEERAH_PARTS: SeerahPartDef[] = [
     titleAr: 'الإسراء والمعراج',
     summaryEn:
       'The people of Yathrib accept him, then the Isra and Mi‘raj and the gift of the five prayers.',
-    fromSection: 25,
-    toSection: 35,
+    fromSection: 27,
+    toSection: 36,
   },
   {
     sortOrder: 5,
@@ -65,9 +65,9 @@ export const SEERAH_PARTS: SeerahPartDef[] = [
     titleEn: 'The Hijrah',
     titleAr: 'الهجرة إلى المدينة',
     summaryEn:
-      'The pledges of Aqabah, the plot to kill him, the journey with Abu Bakr, and the mosque in Madinah.',
-    fromSection: 36,
-    toSection: 42,
+      'The pledges of Aqabah, the plot to kill him, the journey with Abu Bakr, settling in Madinah, and the Charter.',
+    fromSection: 37,
+    toSection: 48,
   },
   {
     sortOrder: 6,
@@ -76,8 +76,8 @@ export const SEERAH_PARTS: SeerahPartDef[] = [
     titleAr: 'المغازي وفتح مكة',
     summaryEn:
       'Badr, Uhud, the Confederates, Hudaibiyyah, Khaybar, and the opening of Makkah.',
-    fromSection: 43,
-    toSection: 58,
+    fromSection: 49,
+    toSection: 64,
   },
   {
     sortOrder: 7,
@@ -86,8 +86,8 @@ export const SEERAH_PARTS: SeerahPartDef[] = [
     titleAr: 'حجة الوداع واللحاق بالرفيق الأعلى',
     summaryEn:
       'The Farewell Sermon at Arafat, the return to Madinah, his last days, and his passing.',
-    fromSection: 59,
-    toSection: 63,
+    fromSection: 65,
+    toSection: 69,
   },
 ];
 
